@@ -1,65 +1,46 @@
-# DeePsy — redesign prototyp
+# DeePsy redesign prototype — ARCHIVED (do not use)
 
-Klikatelný HTML prototyp **modernizace** DeePsy — klinického monitorovacího systému
-pro psychoterapeuty. Modernizuje stávající design (tyrkysová paleta, glass card, MUNI/TAČR
-branding) — **ne nahrazuje cizím designem**.
+> **This repository is archived and no longer maintained.**
+> The HTML mockups here were a **wrong path**. They generated a parallel
+> stack (Tailwind CDN, static HTML) that did not reflect the real DeePsy
+> application — which is built on CodeIgniter 4 + Bootstrap 4.5 + jQuery.
 
-**Otevřít:** [jannehyba.github.io/deepsy-redesign-mockups](https://jannehyba.github.io/deepsy-redesign-mockups/)
+## Why this is archived
 
-## Obsah
+These mockups suffered from typical AI-generated SaaS template problems:
+- ignored real DeePsy palette and visual identity
+- invented SOAP therapy note format (DeePsy actually has 8 sections defined
+  in `app/Config/TherapyNote/structure.php`)
+- generated fake dashboard metrics that don't exist in the real app
+- assumed wrong information architecture (collapsed episodes into clients)
+- delivered a parallel "AI-looking" landing page instead of the real
+  research-project DeePsy
 
-Šest klíčových obrazovek implementujících čtyřúrovňovou hierarchii DeePsy:
+## What replaced this
 
-| Obrazovka | Úroveň |
-|---|---|
-| [Dashboard](dashboard.html) | 1 — terapeut (news feed + 4 klikací karty) |
-| [Seznam klientů](clients.html) | 1 — terapeut (status-alerts: outcome / suicidalita / process) |
-| [Detail klienta](client.html) | 2 — klient (2-sloupcový profil + epizody, BEZ tabů) |
-| [Detail epizody](episode.html) | 3 — epizoda (meta + MKN-10 + tabs instrumentů + ZingChart) |
-| [Detail sezení](session.html) | 4 — sezení (5 reálných tabů: Dotazníky / Poznámka 8 sekcí / Dekurz / Přepis / Grafy NLP) |
-| [Landing page](landing.html) | veřejná (MUNI/TAČR/BUT branding, ne SaaS pitch) |
+The real redesign now lives directly in the private DeePsy / Monitor
+repository as a **conservative visual refinement** of the existing
+SCSS / PHP / Bootstrap 4 stack, following the rule:
 
-Kompletní mapování každého prvku → nový status (Zachováno / Modernizováno / Přesunuto /
-Zrušeno) najdeš v [IA.md](IA.md).
+> _"Senior designer cleanup, not AI redesign."_
 
-## Co tento prototyp řeší
+The new approach:
+1. Visual audit of every existing element (preserve / modernize / move / hide / remove)
+2. Design tokens layer in `_sass/screen.scss` (semantic aliases over current
+   colors, no new framework)
+3. Typography / spacing / focus / button cohesion improvements
+4. No new framework, no parallel mockups, no fake content
 
-- **Modernizace, ne náhrada** — zachovává DeePsy brand a strukturu rout, modernizuje vizuál
-- **4-úrovňová hierarchie:** Terapeut → Klient → Epizoda → Sezení
-- **AI poznámka 8 sekcí** přesně dle `app/Config/TherapyNote/structure.php` (data,
-  questionnaire_summary, risk_assessment, clinical_hypotheses, constructs, progress,
-  alliance, plan)
-- **Status alerts** (outcome / suicidalita / process) s explicitní legendou
-- **MKN-10 diagnózy** s primary star
-- **ZingChart graf** s trajektorií + populačním pásmem + predikcí
-- **Dekurz** pro pojišťovnu (MKN-10, IČP, IČZ)
-- **Sekundární menu → `⋯` dropdown** v hlavičce každého objektu
+## Files in this archived repo
 
-## Co tento prototyp NEdělá
+The HTML / CSS files below were the wrong artifacts. They are kept only
+for git history. **Do not use them as a source of truth.**
 
-- **Není to reálná aplikace** — žádná DB, žádné přihlášení
-- **Není to v PHP/Bootstrap** — pro implementaci je potřeba zportovat do `app/Views/`
-- **Neukazuje 100 % aplikace** — jen 7 klíčových obrazovek z ~55. Doplnit lze stejnými pravidly.
+```
+dashboard.html, clients.html, client.html, episode.html, session.html,
+landing.html, index.html, styles.css, IA.md
+```
 
-## Designové parametry
+---
 
-| | |
-|---|---|
-| Brand barva | `#0FA9C6` (DeePsy tyrkysová modernizovaná z původní `#00b7d6`) |
-| Pozadí | Tmavé tyrkysové s waves motivem (zachováno) |
-| Glass card | Bílá karta uprostřed (zachováno) |
-| Typografie | Inter (Google Fonts) — modernizace z Montserrat |
-| Framework | Tailwind CSS přes CDN + design tokens v `styles.css` |
-| Layout | Max 1280 px, responsive |
-| Ikony | Inline SVG (lucide-icons style) |
-
-## Vztah ke zdrojové aplikaci
-
-Tento repo obsahuje **jen statický prototyp**. Reálná aplikace DeePsy
-(PHP, CodeIgniter 4, Bootstrap 4) je v privátním repu — pro implementaci
-designu slouží jako vstup pro designera nebo pro AI nástroj (Claude Code + Figma MCP).
-
-## Changelog
-
-- **2026-05-24 v2.0** — Kompletně přepsáno na základě reálných screenshotů a PHP views.
-- **2026-05-24 v1.0** — První verze (sage green, SOAP, 3 úrovně) — neodpovídala DeePsy.
+Archived 2026-05-24.
