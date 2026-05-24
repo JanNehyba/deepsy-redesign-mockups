@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. terapie · Pepa Veverka · DeePsy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="mockup-banner">
+	<strong>Prototyp · Epizoda (Úroveň 3)</strong> · <a href="index.html">← Zpět na rozcestník</a>
+</div>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-8">
+		<a href="dashboard.html" class="brand-logo shrink-0">DeePsy</a>
+		<div class="flex-1 flex items-center justify-center gap-1">
+			<a href="dashboard.html" class="nav-link">Domů</a>
+			<a href="clients.html" class="nav-link">Klienti</a>
+			<a href="#" class="nav-link active">Epizody</a>
+			<a href="#" class="nav-link">Statistiky</a>
+			<a href="#" class="nav-link">Návod</a>
+		</div>
+		<button class="flex items-center gap-2 px-3 h-9 rounded-md hover:bg-white/10 text-white">
+			<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+			<span class="text-sm font-semibold tracking-wider">JAN NEHYBA</span>
+		</button>
+	</div>
+</nav>
+
+<!-- SUBNAV -->
+<div class="subnav">
+	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-3">
+		<nav class="breadcrumb">
+			<a href="clients.html">Klienti</a>
+			<span class="sep">/</span>
+			<a href="client.html">Pepa Veverka</a>
+			<span class="sep">/</span>
+			<span class="current">1. terapie</span>
+		</nav>
+		<div class="flex-1"></div>
+		<div class="dropdown" id="epActions">
+			<button class="subnav-pill" onclick="document.getElementById('epActions').classList.toggle('open')">
+				<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+				Akce
+			</button>
+			<div class="dropdown-menu" style="background: var(--surface); color: var(--text)">
+				<div class="dropdown-item">Upravit epizodu</div>
+				<div class="dropdown-item">Spravovat klienty epizody</div>
+				<div class="dropdown-item">Sdílet s kolegou (manage access)</div>
+				<div class="dropdown-item">Souhrn všech poznámek</div>
+				<div class="dropdown-divider"></div>
+				<div class="dropdown-item">Exportovat data (XLSX/ODS)</div>
+				<div class="dropdown-item">Exportovat poznámky (DOCX/PDF)</div>
+				<div class="dropdown-divider"></div>
+				<div class="dropdown-item">Uzavřít epizodu…</div>
+				<div class="dropdown-item danger">Smazat epizodu…</div>
+			</div>
+		</div>
+		<a href="session.html" class="subnav-action">
+			<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+			Zaznamenat sezení
+		</a>
+	</div>
+</div>
+
+<!-- PAGE -->
+<main class="max-w-7xl mx-auto px-6 py-8 relative z-10">
+
+	<div class="glass-card p-8">
+
+		<!-- HEADER -->
+		<header class="mb-8 flex items-start justify-between gap-4 flex-wrap">
+			<div>
+				<h1 class="h1-slash">1. terapie</h1>
+				<div class="mt-2 flex items-center gap-2 flex-wrap text-sm" style="color: var(--text-muted)">
+					<span class="pill pill-active"><span class="dot"></span>Aktivní</span>
+					<span>·</span>
+					<span>Individuální</span>
+					<span>·</span>
+					<span>Projekt <strong style="color: var(--text)">DigiWELL</strong></span>
+					<span>·</span>
+					<span>od <strong style="color: var(--text)">23. 1. 2026</strong></span>
+					<span>·</span>
+					<span><strong style="color: var(--text)">6 sezení</strong></span>
+				</div>
+			</div>
+		</header>
+
+		<!-- 2-sloupcový layout: levý meta, pravý klienti -->
+		<div class="grid lg:grid-cols-5 gap-6 mb-8">
+
+			<!-- LEVÝ: metadata + diagnózy -->
+			<aside class="lg:col-span-2 rounded-lg p-5" style="background: var(--surface-alt); border: 1px solid var(--border-soft)">
+				<h2 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--brand-dark)">Metadata epizody</h2>
+				<dl class="dekurz-meta mb-6">
+					<dt>Vlastník</dt><dd>Jan Nehyba</dd>
+					<dt>Pracoviště</dt><dd>MUNI FSS · Brno</dd>
+					<dt>Setting</dt><dd>Individuální terapie</dd>
+					<dt>Začátek</dt><dd>23. 1. 2026</dd>
+					<dt>Poslední sezení</dt><dd>1. 3. 2026</dd>
+					<dt>Cíl epizody</dt><dd>25 sezení</dd>
+					<dt>Štítky</dt>
+					<dd>
+						<span class="pill" style="background: #FBE5D0; color: #985700">Po rozvodu</span>
+						<span class="pill" style="background: #D8E5FB; color: #1E40AF">Pojišťovna</span>
+					</dd>
+				</dl>
+
+				<h2 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--brand-dark)">Diagnózy MKN-10</h2>
+				<div class="flex items-center gap-2 flex-wrap mb-3">
+					<span class="diag primary">F32.1 — středně těžká depresivní fáze</span>
+					<span class="diag">F41.1 — generalizovaná úzkostná porucha</span>
+				</div>
+				<button class="btn btn-secondary btn-sm">
+					<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+					Přidat diagnózu
+				</button>
+			</aside>
+
+			<!-- PRAVÝ: klient(i) v epizodě + trend grafy -->
+			<section class="lg:col-span-3">
+				<h2 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--brand-dark)">Klient(i) v epizodě</h2>
+				<div class="flex items-center gap-2 mb-5">
+					<a href="client.html" class="px-3 py-1.5 rounded-md text-sm font-semibold" style="background: var(--brand-bg); color: var(--brand-dark)">Pepa Veverka</a>
+				</div>
+
+				<div class="rounded-lg p-5" style="background: var(--success-bg); border: 1px solid #BCDFCB">
+					<div class="flex items-start gap-3">
+						<svg class="w-5 h-5 shrink-0 mt-0.5" style="color: var(--success)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+						<div class="flex-1">
+							<div class="font-semibold mb-1" style="color: var(--success)">Pozitivní trend ve většině instrumentů</div>
+							<div class="text-sm" style="color: var(--text)">
+								<strong>PHQ-9</strong> 16 → 11 (RCI signifikantní) ·
+								<strong>GAD-7</strong> 11 → 9 ·
+								<strong>CORE-10</strong> 22 → 18 ·
+								<strong>ORS</strong> 18 → 26 ·
+								<strong>SRS</strong> 34 → 38
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- TABS PRO INSTRUMENTY -->
+		<div class="tabs" id="instrumentTabs">
+			<a href="#" class="tab-link active">PHQ-9 <span class="count">6 měření</span></a>
+			<a href="#" class="tab-link">GAD-7 <span class="count">6</span></a>
+			<a href="#" class="tab-link">CORE-10 <span class="count">6</span></a>
+			<a href="#" class="tab-link">ORS <span class="count">6</span></a>
+			<a href="#" class="tab-link">SRS <span class="count">5</span></a>
+			<a href="#" class="tab-link">Mid-episode</a>
+			<a href="#" class="tab-link">Post-episode</a>
+		</div>
+
+		<!-- INSTRUMENT CONTENT -->
+		<div class="p-7">
+
+			<!-- Graf -->
+			<div class="mb-8">
+				<div class="flex items-start justify-between mb-4 flex-wrap gap-3">
+					<div>
+						<h2 class="text-lg font-bold">PHQ-9 — Dotazník zdraví pacienta</h2>
+						<p class="text-sm" style="color: var(--text-muted)">9 položek · 0–27 bodů · screening deprese · norma populace ČR</p>
+					</div>
+					<div class="flex items-center gap-3 text-xs" style="color: var(--text-muted)">
+						<label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked> <span>Skóre</span></label>
+						<label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked> <span>Predikce</span></label>
+						<label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked> <span>Norma populace</span></label>
+						<label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox"> <span>Konfidenční interval</span></label>
+					</div>
+				</div>
+
+				<div class="chart-frame">
+					<div class="chart-area">
+						<!-- Normy band -->
+						<div class="band" style="top: 50%; height: 30%; opacity: 0.6;"></div>
+						<!-- SVG trajectory -->
+						<svg viewBox="0 0 600 200" preserveAspectRatio="none">
+							<!-- Predicted (dashed) -->
+							<polyline points="40,60 130,80 220,100 310,120 400,135 490,148 560,158"
+								fill="none" stroke="#5BC8DD" stroke-width="2" stroke-dasharray="6 4" />
+							<!-- Actual (solid) -->
+							<polyline points="40,50 130,68 220,95 310,112 400,128 490,140"
+								fill="none" stroke="#0FA9C6" stroke-width="2.5" />
+							<!-- Data points -->
+							<circle cx="40"  cy="50"  r="4" fill="#0FA9C6" />
+							<circle cx="130" cy="68"  r="4" fill="#0FA9C6" />
+							<circle cx="220" cy="95"  r="4" fill="#0FA9C6" />
+							<circle cx="310" cy="112" r="4" fill="#0FA9C6" />
+							<circle cx="400" cy="128" r="4" fill="#0FA9C6" />
+							<circle cx="490" cy="140" r="4" fill="#0FA9C6" />
+						</svg>
+					</div>
+					<div class="flex items-center justify-between text-xs mt-2 px-1" style="color: var(--text-muted)">
+						<span>S1 · 23. 1.</span>
+						<span>S2 · 6. 2.</span>
+						<span>S3 · 13. 2.</span>
+						<span>S4 · 27. 2.</span>
+						<span>S5 · 1. 3.</span>
+						<span>S6 · dnes</span>
+					</div>
+					<div class="flex items-center gap-5 mt-4 text-xs flex-wrap" style="color: var(--text-muted)">
+						<div class="flex items-center gap-1.5"><span class="inline-block w-4 h-0.5" style="background: var(--brand)"></span>Skóre klienta</div>
+						<div class="flex items-center gap-1.5"><span class="inline-block w-4 h-0.5" style="background: var(--brand-light); border-top: 2px dashed var(--brand-light); height:0"></span>Predikce trajektorie</div>
+						<div class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background: rgba(15, 169, 198, 0.15); border: 1px dashed rgba(15, 169, 198, 0.4)"></span>Norma populace (M ± SD)</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Tabulka položek -->
+			<div class="mb-4">
+				<h3 class="text-sm font-semibold mb-3">Položky PHQ-9 podle sezení</h3>
+				<div class="overflow-x-auto">
+					<table class="item-table">
+						<thead>
+							<tr>
+								<th>Položka</th>
+								<th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th style="color: var(--brand-dark)">Trend</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>1. Malý zájem nebo radost</td>
+								<td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td class="score">1</td><td style="color: var(--success); font-weight: 600">↘</td>
+							</tr>
+							<tr>
+								<td>2. Pocity sklíčenosti, deprese</td>
+								<td>3</td><td>2</td><td>2</td><td>1</td><td>1</td><td class="score">1</td><td style="color: var(--success); font-weight: 600">↘</td>
+							</tr>
+							<tr>
+								<td>3. Spánek (problémy)</td>
+								<td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td class="score">1</td><td style="color: var(--success); font-weight: 600">↘</td>
+							</tr>
+							<tr>
+								<td>4. Únava a slabost</td>
+								<td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td class="score">2</td><td style="color: var(--text-muted)">↔</td>
+							</tr>
+							<tr>
+								<td>5. Apetit (změny)</td>
+								<td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="score">1</td><td style="color: var(--text-muted)">↔</td>
+							</tr>
+							<tr style="background: #FBEAEA" title="Sebevražedné myšlenky — vyžaduje pozornost">
+								<td>9. Sebevražedné myšlenky <span style="color: var(--danger); font-weight: 600">⚠</span></td>
+								<td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="score" style="background: var(--success-bg); color: var(--success)">0</td><td style="color: var(--success); font-weight: 600">↘</td>
+							</tr>
+							<tr style="font-weight: 600">
+								<td>Celkové skóre</td>
+								<td>16</td><td>14</td><td>13</td><td>12</td><td>11</td><td class="score">11</td><td style="color: var(--success); font-weight: 700">−5</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="text-xs mt-2" style="color: var(--text-muted)">
+					Pásma: 0–4 minimální · 5–9 mírná · 10–14 středně mírná · 15–19 středně těžká · 20–27 těžká deprese
+				</div>
+			</div>
+
+			<div class="flex items-center gap-3 pt-5" style="border-top: 1px solid var(--border-soft)">
+				<button class="btn btn-secondary btn-sm">
+					<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/></svg>
+					Vyplnit znovu — klient
+				</button>
+				<button class="btn btn-secondary btn-sm">
+					<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+					Poslat e-mailem
+				</button>
+				<button class="btn btn-ghost btn-sm">
+					<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+					Zkopírovat link
+				</button>
+			</div>
+
+		</div>
+
+	</div>
+
+</main>
+
+<footer class="footer-brand text-center text-xs relative z-10">
+	<div class="max-w-7xl mx-auto px-6">
+		<div class="logos">
+			<span><strong>TAČR</strong> · Technologická agentura ČR</span>
+			<span><strong>MUNI</strong> · Masarykova univerzita</span>
+			<span>Centrum pro výzkum psychoterapie</span>
+			<span><strong>BUT</strong> · Speech@FIT</span>
+		</div>
+		<div style="color: rgba(255, 255, 255, 0.5)">© 2026 DeePsy / Monitor · Vyvinuto na MUNI FSS · Brno</div>
+	</div>
+</footer>
+
+<script>
+document.addEventListener('click', (e) => {
+	if (!e.target.closest('.dropdown')) {
+		document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+	}
+});
+</script>
+
+</body>
+</html>

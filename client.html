@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Petr Novák · DeePsy</title>
+<title>Pepa Veverka · DeePsy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,291 +13,242 @@
 <body>
 
 <div class="mockup-banner">
-	<strong>Prototyp — Úroveň 2 (klient)</strong> · <a href="index.html" class="underline">← Zpět na rozcestník</a>
+	<strong>Prototyp · Klient (Úroveň 2)</strong> · <a href="index.html">← Zpět na rozcestník</a>
 </div>
 
 <!-- TOP NAV -->
 <nav class="top-nav">
 	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-8">
-		<a href="dashboard.html" class="flex items-center gap-2 shrink-0">
-			<div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent);">
-				<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
-			</div>
-			<span class="font-semibold tracking-tight">DeePsy</span>
-		</a>
-		<div class="flex items-center gap-1 flex-1">
-			<a href="dashboard.html" class="px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-100" style="color: var(--text-muted)">Dashboard</a>
-			<a href="clients.html" class="px-3 py-1.5 rounded-md text-sm font-medium" style="background: var(--accent-bg); color: var(--accent-strong)">Klienti</a>
-			<a href="#" class="px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-100" style="color: var(--text-muted)">Statistiky</a>
+		<a href="dashboard.html" class="brand-logo shrink-0">DeePsy</a>
+		<div class="flex-1 flex items-center justify-center gap-1">
+			<a href="dashboard.html" class="nav-link">Domů</a>
+			<a href="clients.html" class="nav-link active">Klienti</a>
+			<a href="#" class="nav-link">Epizody</a>
+			<a href="#" class="nav-link">Statistiky</a>
+			<a href="#" class="nav-link">Návod</a>
 		</div>
-		<div class="flex items-center gap-2">
-			<button class="btn btn-ghost btn-icon">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-			</button>
-			<div class="flex items-center gap-2 px-2 h-9 rounded-md hover:bg-stone-100 cursor-pointer">
-				<div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--accent-bg); color: var(--accent-strong)">JN</div>
-				<span class="text-sm font-medium">Jan Nehyba</span>
-			</div>
-		</div>
+		<button class="flex items-center gap-2 px-3 h-9 rounded-md hover:bg-white/10 text-white">
+			<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+			<span class="text-sm font-semibold tracking-wider">JAN NEHYBA</span>
+		</button>
 	</div>
 </nav>
 
-<!-- BREADCRUMB PRUH -->
-<div class="breadcrumb-bar">
-	<div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-		<nav class="breadcrumb">
-			<a href="clients.html" class="flex items-center gap-1.5">
-				<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-				Klienti
-			</a>
-			<span class="sep">/</span>
-			<span class="current">Petr Novák</span>
-		</nav>
+<!-- SUBNAV (breadcrumb + akce klienta) -->
+<div class="subnav">
+	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-2">
+		<a href="clients.html" class="subnav-pill" style="background: transparent">
+			<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+			Zpět na klienty
+		</a>
+		<div class="flex-1"></div>
 		<div class="dropdown" id="clientActions">
-			<button class="btn btn-ghost btn-icon" onclick="document.getElementById('clientActions').classList.toggle('open')" title="Akce">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+			<button class="subnav-pill" onclick="document.getElementById('clientActions').classList.toggle('open')">
+				<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+				Akce
 			</button>
-			<div class="dropdown-menu">
-				<div class="dropdown-item">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-					Editovat klienta
-				</div>
-				<div class="dropdown-item">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-					Sdílet s kolegou
-				</div>
-				<div class="dropdown-item">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-					Exportovat data klienta
-				</div>
+			<div class="dropdown-menu" style="background: var(--surface); color: var(--text)">
+				<div class="dropdown-item">Upravit klienta</div>
+				<div class="dropdown-item">Odeslat souhlas znovu</div>
+				<div class="dropdown-item">Odeslat souhlas s nahráváním</div>
 				<div class="dropdown-divider"></div>
-				<div class="dropdown-item">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
-					Uzavřít epizodu
-				</div>
-				<div class="dropdown-item danger">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-					Smazat klienta…
-				</div>
+				<div class="dropdown-item">Exportovat data klienta</div>
+				<div class="dropdown-divider"></div>
+				<div class="dropdown-item danger">Smazat klienta…</div>
 			</div>
 		</div>
+		<a href="episode.html" class="subnav-action">
+			<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+			Nová epizoda
+		</a>
 	</div>
 </div>
 
-<!-- PAGE HEADER -->
-<header class="max-w-7xl mx-auto px-6 pt-8 pb-2">
-	<div class="flex items-start gap-5 mb-4">
-		<div class="w-16 h-16 rounded-full flex items-center justify-center text-lg font-semibold shrink-0" style="background: #E8F0E9; color: var(--accent-strong)">PN</div>
-		<div class="flex-1 min-w-0">
-			<h1 class="text-2xl font-semibold tracking-tight mb-1">Petr Novák</h1>
-			<div class="flex items-center gap-3 flex-wrap text-sm" style="color: var(--text-muted)">
-				<span class="pill pill-active"><span class="dot"></span>Aktivní</span>
-				<span>· 38 let · muž</span>
-				<span>· MKN-10: <strong style="color: var(--text)">F32.1</strong></span>
-				<span>· klient od <strong style="color: var(--text)">12. 1. 2026</strong></span>
-				<span>· 8 sezení</span>
+<!-- PAGE -->
+<main class="max-w-7xl mx-auto px-6 py-8 relative z-10">
+
+	<div class="glass-card p-8">
+
+		<header class="mb-8 flex items-start gap-5 flex-wrap">
+			<div class="w-16 h-16 rounded-full flex items-center justify-center text-lg font-bold shrink-0" style="background: var(--brand-bg); color: var(--brand-dark)">PV</div>
+			<div class="flex-1 min-w-0">
+				<h1 class="h1-slash">Pepa Veverka</h1>
+				<div class="mt-2 flex items-center gap-2 flex-wrap">
+					<span class="pill pill-active"><span class="dot"></span>Souhlas povinný (granted)</span>
+					<span class="pill pill-active"><span class="dot"></span>Souhlas s nahráváním (granted)</span>
+					<span class="pill pill-brand">1 aktivní epizoda</span>
+				</div>
 			</div>
+		</header>
+
+		<div class="grid lg:grid-cols-5 gap-8">
+
+			<!-- LEVÝ SLOUPEC: demografie + initial instrumenty -->
+			<section class="lg:col-span-3">
+
+				<div class="mb-8">
+					<h2 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--brand-dark)">Demografie</h2>
+					<dl class="dekurz-meta">
+						<dt>Věk</dt><dd>59 let</dd>
+						<dt>Pohlaví</dt><dd>muž</dd>
+						<dt>Vzdělání</dt><dd>vysokoškolské</dd>
+						<dt>Současné zaměstnání</dt><dd>volný novinář</dd>
+						<dt>Národnost</dt><dd>česká</dd>
+						<dt>Datum narození</dt><dd>1967</dd>
+						<dt>Rodné číslo</dt><dd>670312/0345</dd>
+					</dl>
+				</div>
+
+				<div class="mb-8">
+					<h2 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--brand-dark)">Kontakt</h2>
+					<dl class="dekurz-meta">
+						<dt>E-mail</dt>
+						<dd><a href="mailto:john.notmoving@gmail.com" class="hover:underline" style="color: var(--brand-dark)">john.notmoving@gmail.com</a></dd>
+						<dt>Jazyk vyplňování</dt><dd>čeština (cs_CZ)</dd>
+					</dl>
+				</div>
+
+				<div class="mb-8">
+					<h2 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--brand-dark)">Pojišťovna a zdravotní</h2>
+					<dl class="dekurz-meta">
+						<dt>Základní pojišťovna</dt><dd>Zdravotní pojišťovna Ministerstva vnitra ČR (211)</dd>
+						<dt>Pojišťovna ošetření</dt><dd>(neuvedeno)</dd>
+						<dt>Psychiatrické vyšetření</dt><dd>antidepresiva (léky proti depresi)</dd>
+					</dl>
+				</div>
+
+				<div class="mb-8">
+					<h2 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--brand-dark)">Souhrn klienta (initial instrumenty)</h2>
+					<div class="rounded-lg p-5" style="background: var(--surface-alt); border: 1px solid var(--border-soft)">
+						<p class="text-sm leading-relaxed mb-3">
+							Klient přichází po doporučení praktického lékaře. Hlavní obtíže: poruchy spánku,
+							nesoustředěnost v práci, vztahová nespokojenost. Aktuálně užívá <strong>antidepresiva</strong>
+							(SSRI, sertralin 100 mg). V minulosti bez psychiatrické intervence.
+						</p>
+						<p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+							<strong>Klíčové vstupní skóry:</strong> PHQ-9 = 16 (středně těžká deprese),
+							GAD-7 = 11 (mírná úzkost), CORE-10 = 22 (high distress).
+						</p>
+					</div>
+					<a href="#" class="text-sm mt-3 inline-flex items-center gap-1" style="color: var(--brand-dark)">
+						Zobrazit kompletní vstupní měření →
+					</a>
+				</div>
+
+				<div class="mb-8">
+					<h2 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--brand-dark)">Stav souhlasů</h2>
+					<div class="space-y-2">
+						<div class="flex items-center gap-3 p-3 rounded-md" style="background: var(--success-bg)">
+							<svg class="w-5 h-5 shrink-0" style="color: var(--success)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+							<div class="flex-1">
+								<div class="text-sm font-semibold" style="color: var(--success)">Povinný souhlas</div>
+								<div class="text-xs" style="color: var(--text-muted)">Podepsáno 12. 1. 2026 · Verze 3.2</div>
+							</div>
+							<button class="btn btn-secondary btn-sm">Náhled</button>
+						</div>
+						<div class="flex items-center gap-3 p-3 rounded-md" style="background: var(--success-bg)">
+							<svg class="w-5 h-5 shrink-0" style="color: var(--success)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+							<div class="flex-1">
+								<div class="text-sm font-semibold" style="color: var(--success)">Souhlas s nahráváním sezení</div>
+								<div class="text-xs" style="color: var(--text-muted)">Podepsáno 12. 1. 2026</div>
+							</div>
+							<button class="btn btn-secondary btn-sm">Náhled</button>
+						</div>
+						<div class="flex items-center gap-3 p-3 rounded-md" style="background: var(--surface-alt)">
+							<svg class="w-5 h-5 shrink-0" style="color: var(--text-muted)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+							<div class="flex-1">
+								<div class="text-sm font-semibold" style="color: var(--text-muted)">Souhlas se sekundárním využitím</div>
+								<div class="text-xs" style="color: var(--text-muted)">Nevyžadováno</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</section>
+
+			<!-- PRAVÝ SLOUPEC: seznam epizod -->
+			<aside class="lg:col-span-2">
+				<div class="flex items-center justify-between mb-4">
+					<h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brand-dark)">Epizody</h2>
+					<a href="episode.html" class="text-xs font-semibold" style="color: var(--brand-dark)">+ Nová</a>
+				</div>
+
+				<!-- Aktivní epizoda -->
+				<a href="episode.html" class="block rounded-lg p-5 mb-3 transition" style="background: var(--surface); border: 1.5px solid var(--brand); box-shadow: 0 4px 12px rgba(15, 169, 198, 0.1)">
+					<div class="flex items-start justify-between gap-3 mb-3">
+						<div class="flex-1">
+							<h3 class="font-semibold">1. terapie</h3>
+							<div class="text-xs mt-1" style="color: var(--text-muted)">23. 1. 2026 — dosud · individuální</div>
+						</div>
+						<span class="pill pill-active"><span class="dot"></span>Aktivní</span>
+					</div>
+					<div class="grid grid-cols-3 gap-3 text-center mb-3">
+						<div>
+							<div class="text-xl font-bold" style="color: var(--text)">6</div>
+							<div class="text-xs" style="color: var(--text-muted)">sezení</div>
+						</div>
+						<div>
+							<div class="text-xl font-bold" style="color: var(--text)">18</div>
+							<div class="text-xs" style="color: var(--text-muted)">týdnů</div>
+						</div>
+						<div>
+							<div class="text-xl font-bold" style="color: var(--success)">↘</div>
+							<div class="text-xs" style="color: var(--text-muted)">trend</div>
+						</div>
+					</div>
+					<div class="flex items-center gap-2 flex-wrap">
+						<span class="diag primary">F32.1</span>
+						<span class="diag">F41.1</span>
+					</div>
+					<div class="mt-3 flex items-center gap-2 text-xs" style="color: var(--text-muted)">
+						<span>Poslední sezení: <strong style="color: var(--text)">1. 3. 2026</strong></span>
+						<span>·</span>
+						<span>Projekt: <strong style="color: var(--text)">DigiWELL</strong></span>
+					</div>
+				</a>
+
+				<!-- Uzavřená epizoda (příklad) -->
+				<a href="#" class="block rounded-lg p-5 mb-3 transition hover:bg-white" style="background: var(--surface-alt); border: 1px solid var(--border-soft); opacity: 0.85">
+					<div class="flex items-start justify-between gap-3 mb-2">
+						<div class="flex-1">
+							<h3 class="font-semibold">Vstupní hodnocení</h3>
+							<div class="text-xs mt-1" style="color: var(--text-muted)">10. 12. 2025 — 8. 1. 2026 · individuální</div>
+						</div>
+						<span class="pill pill-closed">Uzavřeno</span>
+					</div>
+					<div class="text-xs" style="color: var(--text-muted)">3 sezení · uzavřeno (klient přešel do hlavní terapie)</div>
+				</a>
+
+				<div class="mt-6 p-4 rounded-lg" style="background: var(--info-bg); border: 1px solid #C5D2EE">
+					<div class="flex items-start gap-3">
+						<svg class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--info)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+						<div class="flex-1 text-xs" style="color: var(--info)">
+							<strong>Měření klienta</strong> — pravidelná měření probíhají automaticky podle modelu projektu DigiWELL (před každým sezením + po každém sezení).
+						</div>
+					</div>
+					<button class="btn btn-secondary btn-sm mt-3 w-full">Vyvolat měření znovu</button>
+				</div>
+			</aside>
+
 		</div>
-		<div class="flex items-center gap-2 shrink-0">
-			<button class="btn btn-secondary">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-				Poslat dotazník
-			</button>
-			<a href="session.html" class="btn btn-primary">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-				Nové sezení
-			</a>
-		</div>
-	</div>
-</header>
-
-<!-- TABS -->
-<div class="tabs-bar">
-	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-1 overflow-x-auto">
-		<a href="#" class="tab-link active">Přehled</a>
-		<a href="#" class="tab-link">Sezení <span class="ml-1.5 text-xs px-1.5 rounded-full" style="background: var(--surface-alt); color: var(--text-muted)">8</span></a>
-		<a href="#" class="tab-link">Dotazníky <span class="ml-1.5 text-xs px-1.5 rounded-full" style="background: var(--surface-alt); color: var(--text-muted)">14</span></a>
-		<a href="#" class="tab-link">AI poznámky <span class="ml-1.5 text-xs px-1.5 rounded-full" style="background: var(--surface-alt); color: var(--text-muted)">6</span></a>
-		<a href="#" class="tab-link">Nastavení</a>
-	</div>
-</div>
-
-<!-- CONTENT -->
-<main class="max-w-7xl mx-auto px-6 py-8">
-
-	<div class="grid lg:grid-cols-3 gap-6">
-
-		<!-- Aktivní epizoda -->
-		<section class="lg:col-span-2 card">
-			<div class="flex items-center justify-between mb-5">
-				<div>
-					<div class="text-xs uppercase tracking-wider mb-1" style="color: var(--text-faint)">Aktivní epizoda</div>
-					<h2 class="font-semibold text-lg">Po rozvodu</h2>
-				</div>
-				<div class="dropdown" id="episodeSwitch">
-					<button class="btn btn-secondary text-sm" onclick="document.getElementById('episodeSwitch').classList.toggle('open')">
-						<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-						2 starší epizody
-					</button>
-					<div class="dropdown-menu" style="min-width: 280px">
-						<div class="dropdown-item">
-							<div>
-								<div class="font-medium">Po rozvodu</div>
-								<div class="text-xs" style="color: var(--text-muted)">od 12. 1. 2026 · aktivní</div>
-							</div>
-						</div>
-						<div class="dropdown-item">
-							<div>
-								<div class="font-medium">Vstupní hodnocení</div>
-								<div class="text-xs" style="color: var(--text-muted)">12 / 2025 → 1 / 2026 · uzavřeno</div>
-							</div>
-						</div>
-						<div class="dropdown-item">
-							<div>
-								<div class="font-medium">Krátkodobá konzultace</div>
-								<div class="text-xs" style="color: var(--text-muted)">9 / 2024 · uzavřeno</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="grid grid-cols-3 gap-4 mb-5">
-				<div>
-					<div class="text-xs uppercase tracking-wider mb-1" style="color: var(--text-faint)">Trvání</div>
-					<div class="font-semibold">19 týdnů</div>
-				</div>
-				<div>
-					<div class="text-xs uppercase tracking-wider mb-1" style="color: var(--text-faint)">Cíl</div>
-					<div class="font-semibold">25 sezení</div>
-				</div>
-				<div>
-					<div class="text-xs uppercase tracking-wider mb-1" style="color: var(--text-faint)">Postup</div>
-					<div class="font-semibold">8 / 25 (32 %)</div>
-				</div>
-			</div>
-			<div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--surface-alt)">
-				<div class="h-full rounded-full" style="width: 32%; background: var(--accent)"></div>
-			</div>
-			<div class="mt-5 text-sm" style="color: var(--text-muted)">
-				<strong style="color: var(--text)">Cíl epizody:</strong> Zpracovat ztrátu vztahu, redukce depresivních symptomů (BDI &lt; 10), návrat k pracovnímu výkonu.
-			</div>
-		</section>
-
-		<!-- Aktuální stav -->
-		<section class="card">
-			<h2 class="font-semibold mb-5">Aktuální stav</h2>
-			<div class="space-y-4">
-				<div>
-					<div class="flex items-center justify-between mb-1.5">
-						<div class="text-sm font-medium">BDI-II (deprese)</div>
-						<div class="flex items-center gap-1.5 text-xs" style="color: var(--success)">
-							<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
-							−4 za 4 týdny
-						</div>
-					</div>
-					<div class="text-xl font-semibold">14 <span class="text-xs font-normal" style="color: var(--text-muted)">/ 63</span></div>
-					<div class="text-xs" style="color: var(--text-muted)">Lehká deprese · poslední 19. 5.</div>
-				</div>
-				<div class="pt-4" style="border-top: 1px solid var(--border-soft)">
-					<div class="flex items-center justify-between mb-1.5">
-						<div class="text-sm font-medium">GAD-7 (úzkost)</div>
-						<div class="flex items-center gap-1.5 text-xs" style="color: var(--success)">−2</div>
-					</div>
-					<div class="text-xl font-semibold">9 <span class="text-xs font-normal" style="color: var(--text-muted)">/ 21</span></div>
-					<div class="text-xs" style="color: var(--text-muted)">Mírná úzkost · poslední 19. 5.</div>
-				</div>
-				<div class="pt-4" style="border-top: 1px solid var(--border-soft)">
-					<div class="flex items-center justify-between mb-1.5">
-						<div class="text-sm font-medium">SRS (vztah)</div>
-						<div class="flex items-center gap-1.5 text-xs" style="color: var(--text-muted)">±0</div>
-					</div>
-					<div class="text-xl font-semibold">36 <span class="text-xs font-normal" style="color: var(--text-muted)">/ 40</span></div>
-					<div class="text-xs" style="color: var(--text-muted)">Velmi dobrá pracovní aliance</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- Průběh -->
-		<section class="lg:col-span-2 card">
-			<div class="flex items-center justify-between mb-5">
-				<h2 class="font-semibold">Průběh — BDI-II</h2>
-				<div class="flex items-center gap-1.5 rounded-md p-0.5" style="background: var(--surface-alt)">
-					<button class="px-2.5 py-1 rounded text-xs font-medium" style="background: var(--surface); color: var(--text)">3 měs</button>
-					<button class="px-2.5 py-1 rounded text-xs font-medium" style="color: var(--text-muted)">6 měs</button>
-					<button class="px-2.5 py-1 rounded text-xs font-medium" style="color: var(--text-muted)">Vše</button>
-				</div>
-			</div>
-			<div class="chart-placeholder"></div>
-			<div class="flex items-center justify-between text-xs mt-3" style="color: var(--text-muted)">
-				<span>12. 1.</span><span>15. 2.</span><span>15. 3.</span><span>15. 4.</span><span>15. 5.</span><span>dnes</span>
-			</div>
-		</section>
-
-		<!-- Poslední sezení -->
-		<section class="card">
-			<div class="flex items-center justify-between mb-5">
-				<h2 class="font-semibold">Poslední sezení</h2>
-				<a href="#" class="text-sm" style="color: var(--accent-strong)">Všech 8 →</a>
-			</div>
-			<ul class="space-y-3 text-sm">
-				<li>
-					<a href="session.html" class="block py-2 -mx-2 px-2 rounded-md hover:bg-stone-50">
-						<div class="flex items-center justify-between mb-0.5">
-							<div class="font-medium">23. 5. 2026</div>
-							<span class="pill pill-active text-xs"><span class="dot"></span>AI hotová</span>
-						</div>
-						<div class="text-xs" style="color: var(--text-muted)">8. sezení · 50 min · 14:00</div>
-					</a>
-				</li>
-				<li>
-					<a href="#" class="block py-2 -mx-2 px-2 rounded-md hover:bg-stone-50">
-						<div class="flex items-center justify-between mb-0.5">
-							<div class="font-medium">16. 5. 2026</div>
-							<span class="pill pill-active text-xs"><span class="dot"></span>AI hotová</span>
-						</div>
-						<div class="text-xs" style="color: var(--text-muted)">7. sezení · 50 min</div>
-					</a>
-				</li>
-				<li>
-					<a href="#" class="block py-2 -mx-2 px-2 rounded-md hover:bg-stone-50">
-						<div class="flex items-center justify-between mb-0.5">
-							<div class="font-medium">9. 5. 2026</div>
-							<span class="pill pill-active text-xs"><span class="dot"></span>AI hotová</span>
-						</div>
-						<div class="text-xs" style="color: var(--text-muted)">6. sezení · 50 min</div>
-					</a>
-				</li>
-			</ul>
-		</section>
-
-		<!-- AI Souhrn -->
-		<section class="lg:col-span-3 card" style="background: linear-gradient(135deg, #F5F8F5 0%, #FAFAF8 100%)">
-			<div class="flex items-start gap-4">
-				<div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background: var(--accent); color: white">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-				</div>
-				<div class="flex-1">
-					<div class="flex items-center gap-2 mb-2">
-						<h2 class="font-semibold">AI souhrn epizody</h2>
-						<span class="text-xs px-2 py-0.5 rounded" style="background: var(--accent-bg); color: var(--accent-strong)">Aktualizováno před 1 dnem</span>
-					</div>
-					<p class="text-sm leading-relaxed" style="color: var(--text)">
-						Klient prochází postupnou redukcí depresivních symptomů (BDI z 24 na 14 za 19 týdnů).
-						Klíčová témata posledních sezení: <strong>akceptace ztráty vztahu</strong>, <strong>obnova pracovního výkonu</strong>,
-						<strong>nový vztah s dcerou</strong>. Pracovní aliance dlouhodobě silná (SRS 36–38).
-						Doporučuji v dalších 3 sezeních posílit kognitivní restrukturalizaci kolem perspektivního myšlení.
-					</p>
-					<div class="flex items-center gap-3 mt-4">
-						<button class="btn btn-secondary text-sm">Aktualizovat souhrn</button>
-						<button class="btn btn-ghost text-sm">Zobrazit všechny poznámky →</button>
-					</div>
-				</div>
-			</div>
-		</section>
 
 	</div>
 
 </main>
+
+<footer class="footer-brand text-center text-xs relative z-10">
+	<div class="max-w-7xl mx-auto px-6">
+		<div class="logos">
+			<span><strong>TAČR</strong> · Technologická agentura ČR</span>
+			<span><strong>MUNI</strong> · Masarykova univerzita</span>
+			<span>Centrum pro výzkum psychoterapie</span>
+			<span><strong>BUT</strong> · Speech@FIT</span>
+		</div>
+		<div style="color: rgba(255, 255, 255, 0.5)">
+			© 2026 DeePsy / Monitor · Vyvinuto na MUNI FSS · Brno
+		</div>
+	</div>
+</footer>
 
 <script>
 document.addEventListener('click', (e) => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sezení 23. 5. 2026 · Petr Novák · DeePsy</title>
+<title>6. sezení — 1. 3. 2026 · Pepa Veverka · DeePsy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,318 +13,358 @@
 <body>
 
 <div class="mockup-banner">
-	<strong>Prototyp — Úroveň 3 (sezení)</strong> · <a href="index.html" class="underline">← Zpět na rozcestník</a>
+	<strong>Prototyp · Sezení (Úroveň 4) — HLAVNÍ PRACOVNÍ OBRAZOVKA</strong> · <a href="index.html">← Zpět na rozcestník</a>
 </div>
 
 <!-- TOP NAV -->
 <nav class="top-nav">
 	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-8">
-		<a href="dashboard.html" class="flex items-center gap-2 shrink-0">
-			<div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent);">
-				<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
-			</div>
-			<span class="font-semibold tracking-tight">DeePsy</span>
-		</a>
-		<div class="flex items-center gap-1 flex-1">
-			<a href="dashboard.html" class="px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-100" style="color: var(--text-muted)">Dashboard</a>
-			<a href="clients.html" class="px-3 py-1.5 rounded-md text-sm font-medium" style="background: var(--accent-bg); color: var(--accent-strong)">Klienti</a>
-			<a href="#" class="px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-100" style="color: var(--text-muted)">Statistiky</a>
+		<a href="dashboard.html" class="brand-logo shrink-0">DeePsy</a>
+		<div class="flex-1 flex items-center justify-center gap-1">
+			<a href="dashboard.html" class="nav-link">Domů</a>
+			<a href="clients.html" class="nav-link">Klienti</a>
+			<a href="#" class="nav-link active">Epizody</a>
+			<a href="#" class="nav-link">Statistiky</a>
+			<a href="#" class="nav-link">Návod</a>
 		</div>
-		<div class="flex items-center gap-2">
-			<button class="btn btn-ghost btn-icon">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-			</button>
-			<div class="flex items-center gap-2 px-2 h-9 rounded-md hover:bg-stone-100 cursor-pointer">
-				<div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--accent-bg); color: var(--accent-strong)">JN</div>
-				<span class="text-sm font-medium">Jan Nehyba</span>
-			</div>
-		</div>
+		<button class="flex items-center gap-2 px-3 h-9 rounded-md hover:bg-white/10 text-white">
+			<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+			<span class="text-sm font-semibold tracking-wider">JAN NEHYBA</span>
+		</button>
 	</div>
 </nav>
 
-<!-- BREADCRUMB PRUH -->
-<div class="breadcrumb-bar">
-	<div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
+<!-- SUBNAV (breadcrumb + prev/next + akce) -->
+<div class="subnav">
+	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-3">
 		<nav class="breadcrumb">
 			<a href="clients.html">Klienti</a>
 			<span class="sep">/</span>
-			<a href="client.html">Petr Novák</a>
+			<a href="client.html">Pepa Veverka</a>
 			<span class="sep">/</span>
-			<span class="current">Sezení 23. 5. 2026</span>
+			<a href="episode.html">1. terapie</a>
+			<span class="sep">/</span>
+			<span class="current">6. sezení</span>
 		</nav>
-		<div class="flex items-center gap-1">
-			<button class="btn btn-ghost btn-icon" title="Předchozí sezení">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+		<div class="flex-1"></div>
+		<button class="subnav-pill" title="Předchozí sezení">
+			<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+			5
+		</button>
+		<button class="subnav-pill" disabled style="opacity: 0.4">
+			6 z 6
+			<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+		</button>
+		<div class="w-px h-5 mx-1" style="background: rgba(255,255,255,0.2)"></div>
+		<div class="dropdown" id="sessActions">
+			<button class="subnav-pill" onclick="document.getElementById('sessActions').classList.toggle('open')">
+				<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+				Akce
 			</button>
-			<button class="btn btn-ghost btn-icon" title="Další sezení" disabled style="opacity: 0.4">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-			</button>
-			<div class="w-px h-5 mx-1" style="background: var(--border)"></div>
-			<div class="dropdown" id="sessionActions">
-				<button class="btn btn-ghost btn-icon" onclick="document.getElementById('sessionActions').classList.toggle('open')">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
-				</button>
-				<div class="dropdown-menu">
-					<div class="dropdown-item">Editovat metadata</div>
-					<div class="dropdown-item">Přiřadit ke klientovi</div>
-					<div class="dropdown-item">Stáhnout nahrávku</div>
-					<div class="dropdown-item">Stáhnout přepis</div>
-					<div class="dropdown-divider"></div>
-					<div class="dropdown-item">Znovu vygenerovat AI poznámku</div>
-					<div class="dropdown-item danger">Smazat sezení…</div>
+			<div class="dropdown-menu" style="background: var(--surface); color: var(--text)">
+				<div class="dropdown-item">Editovat sezení (datum, výkon)</div>
+				<div class="dropdown-item">Spravovat klienty sezení</div>
+				<div class="dropdown-item">Stará textová poznámka (legacy)</div>
+				<div class="dropdown-divider"></div>
+				<div class="dropdown-item">Stáhnout nahrávku</div>
+				<div class="dropdown-item">Stáhnout přepis</div>
+				<div class="dropdown-item">Spustit přepis znovu (retranscribe)</div>
+				<div class="dropdown-item">Regenerovat AI poznámku</div>
+				<div class="dropdown-divider"></div>
+				<div class="dropdown-item danger">Smazat nahrávku</div>
+				<div class="dropdown-item danger">Smazat sezení…</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- PAGE -->
+<main class="max-w-7xl mx-auto px-6 py-8 relative z-10">
+
+	<div class="glass-card">
+
+		<!-- HEADER -->
+		<header class="px-7 pt-7 pb-5 flex items-start gap-5 flex-wrap" style="border-bottom: 1px solid var(--border-soft)">
+			<div class="text-center shrink-0 px-3 py-2 rounded-lg" style="background: var(--brand-bg); color: var(--brand-dark); min-width: 70px">
+				<div class="text-xs font-bold uppercase tracking-wider">Březen</div>
+				<div class="text-2xl font-bold leading-none my-0.5">1</div>
+				<div class="text-xs">2026</div>
+			</div>
+			<div class="flex-1 min-w-0">
+				<h1 class="h1-slash">6. sezení — Pepa Veverka</h1>
+				<div class="mt-2 flex items-center gap-2 flex-wrap text-sm" style="color: var(--text-muted)">
+					<span>15:00–15:50 · 50 min</span>
+					<span>·</span>
+					<span>výkon <strong style="color: var(--text)">35160</strong> (psychoterapie indiv. 50 min)</span>
+				</div>
+				<div class="flex items-center gap-2 flex-wrap mt-3">
+					<span class="pill pill-active"><span class="dot"></span>Nahrávka uložena</span>
+					<span class="pill pill-active"><span class="dot"></span>Přepis hotový</span>
+					<span class="pill pill-warn"><span class="dot"></span>AI poznámka neschválená</span>
+					<span class="pill pill-active"><span class="dot"></span>Dotazníky vyplněny</span>
 				</div>
 			</div>
-		</div>
-	</div>
-</div>
+		</header>
 
-<!-- PAGE HEADER -->
-<header class="max-w-7xl mx-auto px-6 pt-8 pb-2">
-	<div class="flex items-start gap-5 mb-4">
-		<div class="text-center shrink-0 px-3 py-2 rounded-lg" style="background: var(--surface-alt)">
-			<div class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted)">Květen</div>
-			<div class="text-2xl font-semibold leading-none my-0.5">23</div>
-			<div class="text-xs" style="color: var(--text-muted)">2026</div>
+		<!-- TABS -->
+		<div class="tabs" id="sessionTabs">
+			<a href="#" class="tab-link">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="11" y2="17"/></svg>
+				Dotazníky <span class="count">4</span>
+			</a>
+			<a href="#" class="tab-link active">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="12" cy="14" r="2"/><line x1="12" y1="11" x2="12" y2="11.01"/></svg>
+				Poznámka <span class="count">8 sekcí</span>
+			</a>
+			<a href="#" class="tab-link">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+				Dekurz
+			</a>
+			<a href="#" class="tab-link">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+				Přepis
+			</a>
+			<a href="#" class="tab-link">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+				Grafy <span class="count">NLP</span>
+			</a>
 		</div>
-		<div class="flex-1 min-w-0">
-			<h1 class="text-2xl font-semibold tracking-tight mb-1">Sezení s Petrem Novákem</h1>
-			<div class="flex items-center gap-3 flex-wrap text-sm" style="color: var(--text-muted)">
-				<span>14:00 — 14:50</span>
-				<span>·</span>
-				<span>50 min</span>
-				<span>·</span>
-				<span>8. sezení v epizodě „Po rozvodu"</span>
+
+		<!-- CONTENT — Poznámka tab (8 sekcí) -->
+		<div class="p-7">
+
+			<!-- Stav banner -->
+			<div class="rounded-lg p-4 mb-6 flex items-center gap-3" style="background: var(--warning-bg); border: 1px solid #F5C97A">
+				<svg class="w-5 h-5 shrink-0" style="color: var(--warning)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+				<div class="flex-1 text-sm">
+					<strong style="color: var(--warning)">AI poznámka nebyla zkontrolována.</strong>
+					<span style="color: var(--text)">Schválením přebíráte odpovědnost za její znění.</span>
+				</div>
+				<button class="btn btn-warning btn-sm">
+					<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+					Schválit
+				</button>
 			</div>
-			<div class="flex items-center gap-2 mt-3">
-				<span class="pill pill-active"><span class="dot"></span>Nahrávka uložena</span>
-				<span class="pill pill-active"><span class="dot"></span>Přepis hotový</span>
-				<span class="pill pill-active"><span class="dot"></span>AI poznámka schválená</span>
+
+			<div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+				<div>
+					<div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--brand-dark)">AI generovaná terapeutická poznámka</div>
+					<div class="text-xs mt-1" style="color: var(--text-muted)">Vygenerováno 24. 5. 2026 v 09:48 · model <strong>kimi-k2.5</strong> · 8 sekcí · 12 200 znaků</div>
+				</div>
+				<div class="flex items-center gap-2">
+					<button class="btn btn-secondary btn-sm">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+						Regenerovat
+					</button>
+					<button class="btn btn-secondary btn-sm">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+						Export DOCX
+					</button>
+				</div>
 			</div>
-		</div>
-		<div class="flex items-center gap-2 shrink-0">
-			<button class="btn btn-primary">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 4 12 14.01 9 11.01"/></svg>
-				Schválit a uzavřít
-			</button>
-		</div>
-	</div>
-</header>
 
-<!-- TABS -->
-<div class="tabs-bar">
-	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-1 overflow-x-auto">
-		<a href="#" class="tab-link active">Přehled</a>
-		<a href="#" class="tab-link">Nahrávka</a>
-		<a href="#" class="tab-link">Přepis</a>
-		<a href="#" class="tab-link">AI poznámka</a>
-		<a href="#" class="tab-link">Dotazníky <span class="ml-1.5 text-xs px-1.5 rounded-full" style="background: var(--surface-alt); color: var(--text-muted)">2</span></a>
-	</div>
-</div>
+			<!-- 8 sekcí AI poznámky (přesně dle structure.php) -->
 
-<!-- CONTENT -->
-<main class="max-w-7xl mx-auto px-6 py-8">
-
-	<div class="grid lg:grid-cols-3 gap-6">
-
-		<!-- AI poznámka — hlavní obsah -->
-		<section class="lg:col-span-2 card">
-			<div class="flex items-center justify-between mb-5">
-				<div class="flex items-center gap-3">
-					<div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent); color: white">
-						<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+			<div class="note-section">
+				<h3>DATA <span class="badge-ai">AI</span></h3>
+				<div class="space-y-4 text-sm leading-relaxed">
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Hlavní témata</div>
+						<p>Klient referuje o pokračujícím zlepšení nálady, zdůrazňuje <strong>dokončení odložených pracovních úkolů</strong> a opakovaně zmiňuje pravidelný kontakt s dospělou dcerou. Druhým dominantním tématem bylo přemýšlení o novém vztahu — váhání mezi otevřením se a strachem ze zranění.</p>
 					</div>
 					<div>
-						<h2 class="font-semibold">AI poznámka</h2>
-						<div class="text-xs" style="color: var(--text-muted)">Vygenerováno před 18 hod · schváleno tebou</div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Problémy a symptomy</div>
+						<p>Mírné přerušované problémy se spánkem (3× za týden noc bez nepřerušovaného spánku). Občasné <em>ruminace</em> kolem rozvodu — již méně intenzivní než v sezení 4. Bez sebevražedných myšlenek (PHQ-9 ot. 9 = 0). Bez somatických stížností.</p>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Terapeutické cíle</div>
+						<ul class="list-disc list-inside space-y-1">
+							<li>Zpracovat ztrátu vztahu s Petrou (původní cíl, posun významný)</li>
+							<li>Redukce depresivních symptomů (BDI/PHQ &lt; 10) — průběžně</li>
+							<li>Otevřenost novému vztahu (nový cíl z minulých sezení)</li>
+						</ul>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Zdroje a silné stránky klienta</div>
+						<p>Pevný vztah s dcerou (zdroj radosti, motivace). Profesionální kompetence ve své práci (volný novinář). Zachovaná intelektuální zvědavost. Schopnost kognitivní restrukturalizace (poprvé spontánně použita v reálné situaci konfliktu s šéfem).</p>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Důležité osoby</div>
+						<p><strong>Anička (dcera, 19 let)</strong> — pravidelný kontakt, vnímán pozitivně. <strong>Šéf v práci</strong> — nedávný konflikt, zvládl asertivně. <strong>Petra (bývalá manželka)</strong> — již méně přítomna v narativu.</p>
 					</div>
 				</div>
-				<a href="#" class="text-sm" style="color: var(--accent-strong)">Plná verze →</a>
 			</div>
 
-			<div class="space-y-5">
-				<div>
-					<h3 class="text-xs uppercase tracking-wider mb-2" style="color: var(--text-faint)">Subjektivní</h3>
-					<p class="text-sm leading-relaxed">
-						Klient přichází po dvou týdnech od minulého sezení, popisuje <strong>výrazné zlepšení nálady</strong>
-						v posledních 10 dnech. Spal lépe (5–6 hodin nepřerušeně), opět zvládl dokončit pracovní projekt
-						bez prokrastinace. Zmiňuje nový pravidelný kontakt s dcerou (čtvrteční večeře) jako zdroj radosti.
-					</p>
-				</div>
-
-				<div>
-					<h3 class="text-xs uppercase tracking-wider mb-2" style="color: var(--text-faint)">Objektivní</h3>
-					<p class="text-sm leading-relaxed">
-						BDI-II = 14 (lehká deprese; pokles ze 18 minulé sezení).
-						GAD-7 = 9 (mírná úzkost; pokles z 11).
-						SRS = 38 / 40 (pracovní aliance velmi dobrá).
-						Klient působí <strong>energetičtěji</strong>, lepší oční kontakt, méně dlouhých pauz.
-					</p>
-				</div>
-
-				<div>
-					<h3 class="text-xs uppercase tracking-wider mb-2" style="color: var(--text-faint)">Hodnocení</h3>
-					<p class="text-sm leading-relaxed">
-						Postupné upevňování copingových strategií, redukce ruminace. Klient zvládá použít kognitivní
-						restrukturalizaci v reálných situacích (popsal příklad konfliktu s šéfem). Riziko relapsu nízké.
-					</p>
-				</div>
-
-				<div>
-					<h3 class="text-xs uppercase tracking-wider mb-2" style="color: var(--text-faint)">Plán</h3>
-					<ul class="text-sm leading-relaxed space-y-1.5 list-disc list-inside">
-						<li>Pokračovat v týdenní frekvenci sezení</li>
-						<li>Domácí úkol: 3 situace s kognitivní restrukturalizací</li>
-						<li>Příští sezení (30. 5.): téma „očekávání od nového vztahu"</li>
-					</ul>
-				</div>
-			</div>
-
-			<div class="flex items-center gap-2 mt-6 pt-5" style="border-top: 1px solid var(--border-soft)">
-				<button class="btn btn-secondary text-sm">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-					Editovat
-				</button>
-				<button class="btn btn-secondary text-sm">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-					Export jako dekurz
-				</button>
-				<div class="flex-1"></div>
-				<button class="btn btn-ghost text-sm" style="color: var(--text-muted)">
-					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-					Regenerovat
-				</button>
-			</div>
-		</section>
-
-		<!-- Nahrávka -->
-		<section class="card">
-			<h2 class="font-semibold mb-4">Nahrávka</h2>
-			<!-- Waveform placeholder -->
-			<div class="h-16 rounded-md flex items-end gap-0.5 px-2 py-2 mb-3" style="background: var(--surface-alt)">
-				<div class="w-1 rounded-full" style="height: 30%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 55%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 40%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 70%; background: var(--accent)"></div>
-				<div class="w-1 rounded-full" style="height: 90%; background: var(--accent)"></div>
-				<div class="w-1 rounded-full" style="height: 60%; background: var(--accent)"></div>
-				<div class="w-1 rounded-full" style="height: 50%; background: var(--accent)"></div>
-				<div class="w-1 rounded-full" style="height: 75%; background: var(--accent)"></div>
-				<div class="w-1 rounded-full" style="height: 45%; background: var(--accent)"></div>
-				<div class="w-1 rounded-full" style="height: 65%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 30%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 50%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 70%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 40%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 60%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 85%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 55%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 35%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 50%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 70%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 45%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 60%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 30%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 50%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 75%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 40%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 55%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 30%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 45%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 70%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 50%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 35%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 60%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 45%; background: var(--accent-soft)"></div>
-				<div class="w-1 rounded-full" style="height: 25%; background: var(--accent-soft)"></div>
-			</div>
-			<div class="flex items-center justify-between text-xs mb-4" style="color: var(--text-muted)">
-				<span>12:34</span>
-				<span>50:00</span>
-			</div>
-			<div class="flex items-center justify-center gap-3 mb-5">
-				<button class="btn btn-ghost btn-icon">
-					<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
-				</button>
-				<button class="w-12 h-12 rounded-full flex items-center justify-center" style="background: var(--accent); color: white">
-					<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-				</button>
-				<button class="btn btn-ghost btn-icon">
-					<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
-				</button>
-			</div>
-			<div class="text-xs" style="color: var(--text-muted)">
-				<div class="flex items-center justify-between py-1.5">
-					<span>Formát</span>
-					<span class="font-medium" style="color: var(--text)">MP3, 96 kbps</span>
-				</div>
-				<div class="flex items-center justify-between py-1.5">
-					<span>Velikost</span>
-					<span class="font-medium" style="color: var(--text)">35 MB</span>
-				</div>
-				<div class="flex items-center justify-between py-1.5">
-					<span>Whisper model</span>
-					<span class="font-medium" style="color: var(--text)">large-v3</span>
-				</div>
-			</div>
-		</section>
-
-		<!-- Dotazníky -->
-		<section class="card">
-			<h2 class="font-semibold mb-4">Dotazníky k sezení</h2>
-			<div class="space-y-3">
-				<div class="rounded-lg p-3.5" style="background: var(--surface-alt)">
-					<div class="flex items-center justify-between mb-1">
-						<div class="text-sm font-medium">ORS — před sezením</div>
-						<span class="pill pill-active text-xs"><span class="dot"></span>Vyplněno</span>
+			<div class="note-section">
+				<h3>HODNOCENÍ — Sumarizace dotazníků <span class="badge-ai">AI</span></h3>
+				<div class="space-y-4 text-sm leading-relaxed">
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Aktuální skóry</div>
+						<table class="item-table">
+							<thead><tr><th>Instrument</th><th>Skóre</th><th>Pásmo</th><th>Změna</th></tr></thead>
+							<tbody>
+								<tr><td>PHQ-9</td><td>11</td><td>Středně mírná deprese</td><td style="color: var(--success)">↘ −5 od S1</td></tr>
+								<tr><td>GAD-7</td><td>9</td><td>Mírná úzkost</td><td style="color: var(--success)">↘ −2 od S1</td></tr>
+								<tr><td>CORE-10</td><td>18</td><td>Středně vysoký distress</td><td style="color: var(--success)">↘ −4 od S1</td></tr>
+								<tr><td>ORS (pre)</td><td>26</td><td>Funkční pásmo</td><td style="color: var(--success)">↗ +8 od S1</td></tr>
+								<tr><td>SRS (post)</td><td>38 / 40</td><td>Velmi dobrá aliance</td><td style="color: var(--text-muted)">→ ±0</td></tr>
+							</tbody>
+						</table>
 					</div>
-					<div class="text-xs" style="color: var(--text-muted)">23. 5. v 13:52 (8 min před sezením)</div>
-				</div>
-				<div class="rounded-lg p-3.5" style="background: var(--surface-alt)">
-					<div class="flex items-center justify-between mb-1">
-						<div class="text-sm font-medium">SRS — po sezení</div>
-						<span class="pill pill-active text-xs"><span class="dot"></span>Vyplněno</span>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Analýza změny (RCI)</div>
+						<p>Pokles PHQ-9 ze 16 → 11 (5 bodů) <strong>překračuje RCI (reliable change index = 4)</strong>, signifikantní snížení depresivních symptomů. Pokles CORE-10 (4 body) na hranici RCI = 4.</p>
 					</div>
-					<div class="text-xs" style="color: var(--text-muted)">23. 5. v 14:53 · skóre 38 / 40</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Klinická interpretace</div>
+						<p>Vzorec napříč nástroji konzistentní: postupná, klinicky signifikantní redukce depresivních a úzkostných symptomů. Pracovní aliance dlouhodobě stabilně silná (SRS 36–38). Klient v <strong>stabilizovaní fázi</strong> — postupně přechází z akutního zpracování ztráty do explorativní fáze.</p>
+					</div>
 				</div>
 			</div>
-			<a href="#" class="block mt-4 text-sm" style="color: var(--accent-strong)">Otevřít celý tab Dotazníky →</a>
-		</section>
 
-		<!-- Přepis (placeholder) -->
-		<section class="lg:col-span-3 card">
-			<div class="flex items-center justify-between mb-4">
-				<h2 class="font-semibold">Přepis — náhled</h2>
-				<div class="flex items-center gap-2">
-					<button class="btn btn-ghost text-sm">Hledat v přepisu</button>
-					<a href="#" class="text-sm" style="color: var(--accent-strong)">Plný přepis →</a>
+			<div class="note-section">
+				<h3>HODNOCENÍ — Hodnocení rizika <span class="badge-ai">AI</span></h3>
+				<div class="space-y-3 text-sm leading-relaxed">
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Riziko sebevraždy</div>
+						<div class="rounded-md p-3" style="background: var(--success-bg); border-left: 3px solid var(--success)">
+							<strong style="color: var(--success)">NÍZKÉ.</strong> PHQ-9 ot. 9 = 0. V přepisu ani jednou nezmíněno; opakovaně připomenuta motivace pro dceru ("nemůžu jí to udělat").
+						</div>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Riziko sebepoškozování</div>
+						<div class="rounded-md p-3" style="background: var(--success-bg); border-left: 3px solid var(--success)">
+							<strong style="color: var(--success)">NEDETEKOVÁNO.</strong> Žádné zmínky o aktech sebepoškozování nebo historie sebepoškozování.
+						</div>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Riziko užívání návykových látek</div>
+						<div class="rounded-md p-3" style="background: var(--warning-bg); border-left: 3px solid var(--warning)">
+							<strong style="color: var(--warning)">MÍRNĚ ZVÝŠENÉ.</strong> Klient zmínil zvýšené pití kávy (5–6 šálků denně) a občasné víno o víkendu. Doporučuji monitorovat ve sledujícím sezení.
+						</div>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Bezpečnostní plán</div>
+						<p>V rámci sezení 3 dohodnut plán: linka bezpečí 116 123, syn (telefonní kontakt), terapeut. Plán znovu připomenut v sezení 5, klient potvrdil zachování. <em>Krizový plán nebyl tématem dnešního sezení</em>.</p>
+					</div>
 				</div>
 			</div>
-			<div class="space-y-3 text-sm leading-relaxed">
-				<p class="flex gap-4">
-					<span class="text-xs shrink-0 font-mono pt-0.5" style="color: var(--text-faint)">00:42</span>
-					<span><strong style="color: var(--accent-strong)">Terapeut:</strong> Petře, jak se cítíte oproti minule?</span>
-				</p>
-				<p class="flex gap-4">
-					<span class="text-xs shrink-0 font-mono pt-0.5" style="color: var(--text-faint)">00:48</span>
-					<span><strong style="color: var(--text-muted)">Klient:</strong> Líp, mnohem líp. Spal jsem několik nocí v kuse, to se mi dlouho nestalo. A v práci jsem konečně dokončil ten projekt, co jsem odkládal dva měsíce.</span>
-				</p>
-				<p class="flex gap-4">
-					<span class="text-xs shrink-0 font-mono pt-0.5" style="color: var(--text-faint)">01:14</span>
-					<span><strong style="color: var(--accent-strong)">Terapeut:</strong> To zní jako velký posun. Co myslíte, že to způsobilo?</span>
-				</p>
-				<p class="flex gap-4">
-					<span class="text-xs shrink-0 font-mono pt-0.5" style="color: var(--text-faint)">01:23</span>
-					<span><strong style="color: var(--text-muted)">Klient:</strong> Asi… že jsem si dovolil tu radost ze setkání s Aničkou. Že jsem to nevnímal jako zradu Petry. Vlastně poprvé.</span>
-				</p>
-				<div class="text-center pt-2">
-					<span class="text-xs" style="color: var(--text-faint)">… 1 184 dalších segmentů přepisu</span>
+
+			<div class="note-section">
+				<h3>HODNOCENÍ — Klinické hypotézy <span class="badge-ai">AI</span></h3>
+				<div class="space-y-3 text-sm leading-relaxed">
+					<p><strong>KBT perspektiva:</strong> Klient demonstruje postupné <em>oslabení kognitivních distorzí</em> typu „personalizace" („je to moje vina") a „katastrofizace" („nikdy už nebudu šťastný"). Domácí úkol kognitivní restrukturalizace přináší výsledky.</p>
+					<p><strong>Psychodynamická perspektiva:</strong> Hypotéza o <em>nevyřešeném smutku</em> (Bowlby) — klient od sezení 4 přechází z fáze protestu/úpadku do fáze reorganizace. Vztah s dcerou jako možný „secure base" v Bowlbyho smyslu.</p>
+					<p><strong>Systemická perspektiva:</strong> Restrukturalizace rodinného systému po rozvodu probíhá konstruktivně. Klient nově definuje svou roli vůči dceři (z manžel + otec → samostatný otec).</p>
+					<p><strong>Existenciální perspektiva:</strong> Téma <em>nového smyslu</em> po ztrátě začíná emerging — uvažování o novém vztahu jako o kroku zpět do života.</p>
 				</div>
 			</div>
-		</section>
+
+			<div class="note-section">
+				<h3>HODNOCENÍ — Konstrukty / Fenomény <span class="badge-ai">AI</span></h3>
+				<div class="space-y-3 text-sm leading-relaxed">
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Identifikované fenomény (s oporou)</div>
+						<ul class="list-disc list-inside space-y-1">
+							<li><strong>Kognitivní restrukturalizace</strong> — klient popsal spontánní použití v situaci s šéfem</li>
+							<li><strong>Sekundární zisk z deprese</strong> — patrně překonán, klient se vrací k profesní aktivitě</li>
+							<li><strong>Secure attachment k dceři</strong> — opora v procesu obnovy</li>
+						</ul>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Nejisté fenomény</div>
+						<ul class="list-disc list-inside space-y-1">
+							<li><strong>Obranný mechanismus racionalizace</strong> — nedostatečně podloženo přepisem</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="note-section">
+				<h3>HODNOCENÍ — Hodnocení změny / progresu <span class="badge-ai">AI</span></h3>
+				<div class="grid sm:grid-cols-2 gap-4 text-sm">
+					<div class="rounded-md p-3" style="background: var(--success-bg)">
+						<div class="text-xs font-bold uppercase mb-1" style="color: var(--success)">Zlepšení</div>
+						<ul class="list-disc list-inside space-y-1">
+							<li>Spánek (z 4× za týden noc bez spánku na 3×)</li>
+							<li>Pracovní výkon (dokončen 2-měsíční odložený projekt)</li>
+							<li>Kontakt s dcerou (pravidelně, oboustranně iniciováno)</li>
+						</ul>
+					</div>
+					<div class="rounded-md p-3" style="background: var(--surface-alt)">
+						<div class="text-xs font-bold uppercase mb-1" style="color: var(--text-muted)">Beze změny</div>
+						<ul class="list-disc list-inside space-y-1">
+							<li>Energetická úroveň (PHQ-9 ot. 4 stabilně 2)</li>
+							<li>Apetit (od sezení 1 beze změny)</li>
+						</ul>
+					</div>
+					<div class="rounded-md p-3" style="background: var(--warning-bg)">
+						<div class="text-xs font-bold uppercase mb-1" style="color: var(--warning)">Zhoršení / pozornost</div>
+						<ul class="list-disc list-inside space-y-1">
+							<li>Pití kávy (z 3 na 5–6 šálků)</li>
+						</ul>
+					</div>
+					<div class="rounded-md p-3" style="background: var(--info-bg)">
+						<div class="text-xs font-bold uppercase mb-1" style="color: var(--info)">Pozorování terapeuta</div>
+						<ul class="list-disc list-inside space-y-1">
+							<li>Energičtější mluva, lepší oční kontakt</li>
+							<li>Méně dlouhých pauz mezi větami</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="note-section">
+				<h3>HODNOCENÍ — Terapeutická aliance <span class="badge-ai">AI</span></h3>
+				<div class="text-sm leading-relaxed">
+					<p class="mb-3"><strong>Kvalita aliance:</strong> velmi silná. SRS 38/40 stabilně 4 sezení v řadě. Bond + collaboration vysoké, žádné brzdící faktory neidentifikovány v dotaznících ani přepisu.</p>
+					<p class="mb-3"><strong>Doporučení:</strong> Udržet otevřený prostor pro klientovo téma nového vztahu, neuspěchávat.</p>
+				</div>
+			</div>
+
+			<div class="note-section">
+				<h3>PLÁN <span class="badge-ai">AI</span></h3>
+				<div class="space-y-3 text-sm leading-relaxed">
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Terapeutický plán</div>
+						<p>Pokračovat v týdenní frekvenci. Příští sezení (8. 3.) téma „<em>očekávání od nového vztahu</em>" — klient ho sám otevřel ke konci dnešního sezení.</p>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Úkoly mezi sezeními</div>
+						<ul class="list-disc list-inside space-y-1">
+							<li>3 situace s kognitivní restrukturalizací (deník)</li>
+							<li>Reflexe — co od nového vztahu očekáváš a čeho se obáváš (volné psaní 15 min)</li>
+						</ul>
+					</div>
+					<div>
+						<div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted)">Krizové plánování</div>
+						<p>Beze změny — plán z S3 zůstává v platnosti.</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Bubble toolbar reminder -->
+			<div class="text-xs mt-6 p-3 rounded-md flex items-center gap-2" style="background: var(--info-bg); color: var(--info)">
+				<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+				<span>Označením textu se zobrazí bubble-toolbar (bold / italic / odrážky / nadpisy). Auto-save běží — uloženo před 12 s.</span>
+			</div>
+		</div>
 
 	</div>
 
 </main>
+
+<footer class="footer-brand text-center text-xs relative z-10">
+	<div class="max-w-7xl mx-auto px-6">
+		<div class="logos">
+			<span><strong>TAČR</strong> · Technologická agentura ČR</span>
+			<span><strong>MUNI</strong> · Masarykova univerzita</span>
+			<span>Centrum pro výzkum psychoterapie</span>
+			<span><strong>BUT</strong> · Speech@FIT</span>
+		</div>
+		<div style="color: rgba(255, 255, 255, 0.5)">© 2026 DeePsy / Monitor · Vyvinuto na MUNI FSS · Brno</div>
+	</div>
+</footer>
 
 <script>
 document.addEventListener('click', (e) => {

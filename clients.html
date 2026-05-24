@@ -13,220 +13,214 @@
 <body>
 
 <div class="mockup-banner">
-	<strong>Prototyp</strong> · <a href="index.html" class="underline">← Zpět na rozcestník</a>
+	<strong>Prototyp redesignu DeePsy</strong> · <a href="index.html">← Zpět na rozcestník</a>
 </div>
 
 <!-- TOP NAV -->
 <nav class="top-nav">
 	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-8">
-		<a href="dashboard.html" class="flex items-center gap-2 shrink-0">
-			<div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent);">
-				<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
-			</div>
-			<span class="font-semibold tracking-tight">DeePsy</span>
-		</a>
-		<div class="flex items-center gap-1 flex-1">
-			<a href="dashboard.html" class="px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-100" style="color: var(--text-muted)">Dashboard</a>
-			<a href="clients.html" class="px-3 py-1.5 rounded-md text-sm font-medium" style="background: var(--accent-bg); color: var(--accent-strong)">Klienti</a>
-			<a href="#" class="px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-100" style="color: var(--text-muted)">Statistiky</a>
+		<a href="dashboard.html" class="brand-logo shrink-0">DeePsy</a>
+		<div class="flex-1 flex items-center justify-center gap-1">
+			<a href="dashboard.html" class="nav-link">Domů</a>
+			<a href="clients.html" class="nav-link active">Klienti</a>
+			<a href="#" class="nav-link">Epizody</a>
+			<a href="#" class="nav-link">Statistiky</a>
+			<a href="#" class="nav-link">Návod</a>
 		</div>
-		<div class="flex items-center gap-2">
-			<button class="btn btn-ghost btn-icon" title="Nápověda">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-			</button>
-			<div class="flex items-center gap-2 px-2 h-9 rounded-md hover:bg-stone-100 cursor-pointer">
-				<div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--accent-bg); color: var(--accent-strong)">JN</div>
-				<span class="text-sm font-medium">Jan Nehyba</span>
-			</div>
-		</div>
+		<button class="flex items-center gap-2 px-3 h-9 rounded-md hover:bg-white/10 text-white">
+			<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+			<span class="text-sm font-semibold tracking-wider">JAN NEHYBA</span>
+		</button>
 	</div>
 </nav>
 
+<!-- SUBNAV (DeePsy secondary menu — aktivní/neaktivní + akce) -->
+<div class="subnav">
+	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-2">
+		<a href="#" class="subnav-pill active">Aktivní</a>
+		<a href="#" class="subnav-pill">Neaktivní</a>
+		<div class="flex-1"></div>
+		<a href="#" class="subnav-action">
+			<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+			Nový klient
+		</a>
+	</div>
+</div>
+
 <!-- PAGE -->
-<main class="max-w-7xl mx-auto px-6 py-10">
+<main class="max-w-7xl mx-auto px-6 py-8 relative z-10">
 
-	<header class="mb-8 flex items-end justify-between flex-wrap gap-4">
-		<div>
-			<h1 class="text-3xl font-semibold tracking-tight mb-1">Klienti</h1>
-			<p style="color: var(--text-muted)">28 aktivních · 11 uzavřených</p>
-		</div>
-		<div class="flex items-center gap-2">
-			<button class="btn btn-secondary">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-				Export
-			</button>
-			<button class="btn btn-primary">
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-				Nový klient
-			</button>
-		</div>
-	</header>
+	<div class="glass-card">
 
-	<!-- Filtry -->
-	<section class="mb-6 flex items-center gap-3 flex-wrap">
-		<div class="relative flex-1 min-w-[260px] max-w-md">
-			<svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style="color: var(--text-faint)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-			<input type="text" class="input pl-9" placeholder="Hledat klienta…">
-		</div>
-		<div class="flex items-center gap-1.5 rounded-lg p-0.5" style="background: var(--surface-alt)">
-			<button class="px-3 py-1 rounded-md text-sm font-medium" style="background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.04)">Aktivní (28)</button>
-			<button class="px-3 py-1 rounded-md text-sm font-medium" style="color: var(--text-muted)">Uzavření (11)</button>
-		</div>
-		<button class="btn btn-secondary">
-			<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-			Filtry
-		</button>
-	</section>
+		<header class="px-7 pt-7 pb-5 flex items-center justify-between gap-4 flex-wrap">
+			<h1 class="h1-slash">Klienti <span class="count">28</span></h1>
+			<div class="flex items-center gap-2 flex-1 max-w-md ml-auto">
+				<div class="relative flex-1">
+					<svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style="color: var(--text-faint)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+					<input type="text" class="input pl-9" placeholder="Vyhledat klienta…">
+				</div>
+				<button class="btn btn-secondary btn-icon" title="Filtry">
+					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+				</button>
+			</div>
+		</header>
 
-	<!-- Tabulka -->
-	<section class="card !p-0 overflow-hidden">
+		<!-- Tabulka — replikuje strukturu reálné DeePsy /clients/list -->
 		<table class="tbl">
 			<thead>
 				<tr>
-					<th>Klient</th>
-					<th>Epizoda</th>
-					<th>Poslední sezení</th>
-					<th>Sezení</th>
-					<th>Status AI</th>
+					<th class="sorted">Klient <span class="sort">▲▼</span></th>
+					<th>E-mail <span class="sort">▲▼</span></th>
+					<th style="width: 110px">Epizody</th>
+					<th style="width: 180px">Upozornění</th>
 					<th style="width: 60px"></th>
 				</tr>
 			</thead>
 			<tbody>
-				<tr onclick="window.location='client.html'">
+				<tr class="clickable" onclick="window.location='client.html'">
 					<td>
-						<div class="flex items-center gap-3">
-							<div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: #E8F0E9; color: var(--accent-strong)">PN</div>
-							<div>
-								<div class="font-medium">Petr Novák</div>
-								<div class="text-xs" style="color: var(--text-muted)">F32.1 · 38 let</div>
-							</div>
+						<div class="font-semibold">Veverka, Pepa</div>
+						<div class="text-xs mt-0.5" style="color: var(--text-muted)">59 let · muž · F32.1</div>
+					</td>
+					<td><a href="mailto:john.notmoving@gmail.com" class="hover:underline" style="color: var(--brand-dark)">john.notmoving@gmail.com</a></td>
+					<td><span class="pill pill-brand">1 aktivní</span></td>
+					<td>
+						<div class="status-stack" title="status-outcome / status-suicidality / status-process">
+							<span class="status-icon outcome" title="Outcome: pozitivní průběh"></span>
+							<span class="status-icon empty" title="Suicidalita: bez signálu"></span>
+							<span class="status-icon process" title="Process: aktivní měření"></span>
 						</div>
 					</td>
-					<td>
-						<div>Po rozvodu</div>
-						<div class="text-xs" style="color: var(--text-muted)">od 12. 1. 2026</div>
-					</td>
-					<td>před 4 dny</td>
-					<td>8</td>
-					<td><span class="pill pill-active"><span class="dot"></span>Schváleno</span></td>
 					<td><button class="btn btn-ghost btn-icon" onclick="event.stopPropagation()">⋯</button></td>
 				</tr>
-				<tr>
+				<tr class="clickable">
 					<td>
-						<div class="flex items-center gap-3">
-							<div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: #FAF0E0; color: var(--warning)">MČ</div>
-							<div>
-								<div class="font-medium">Marie Černá</div>
-								<div class="text-xs" style="color: var(--text-muted)">F41.1 · 42 let</div>
-							</div>
+						<div class="font-semibold">Černá, Marie</div>
+						<div class="text-xs mt-0.5" style="color: var(--text-muted)">42 let · žena · F41.1</div>
+					</td>
+					<td><a href="#" class="hover:underline" style="color: var(--brand-dark)">marie.cerna@example.cz</a></td>
+					<td><span class="pill pill-brand">1 aktivní</span></td>
+					<td>
+						<div class="status-stack">
+							<span class="status-icon outcome-mid" title="Outcome: pomalejší než predikce"></span>
+							<span class="status-icon empty"></span>
+							<span class="status-icon process"></span>
 						</div>
 					</td>
-					<td>
-						<div>Úzkost</div>
-						<div class="text-xs" style="color: var(--text-muted)">od 4. 11. 2025</div>
-					</td>
-					<td>před 1 dnem</td>
-					<td>12</td>
-					<td><span class="pill pill-warn"><span class="dot"></span>Čeká schválení</span></td>
 					<td><button class="btn btn-ghost btn-icon">⋯</button></td>
 				</tr>
-				<tr>
+				<tr class="clickable">
 					<td>
-						<div class="flex items-center gap-3">
-							<div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: #E8EEF6; color: var(--info)">TD</div>
-							<div>
-								<div class="font-medium">Tomáš Dvořák</div>
-								<div class="text-xs" style="color: var(--text-muted)">F43.2 · 51 let</div>
-							</div>
+						<div class="font-semibold">Dvořák, Tomáš</div>
+						<div class="text-xs mt-0.5" style="color: var(--text-muted)">51 let · muž · F43.2</div>
+					</td>
+					<td><a href="#" class="hover:underline" style="color: var(--brand-dark)">tomas.dvorak@example.cz</a></td>
+					<td><span class="pill pill-brand">1 aktivní</span></td>
+					<td>
+						<div class="status-stack">
+							<span class="status-icon outcome-mid"></span>
+							<span class="status-icon empty"></span>
+							<span class="status-icon empty" title="Process: nedokončená měření"></span>
 						</div>
 					</td>
-					<td>
-						<div>Pracovní vyhoření</div>
-						<div class="text-xs" style="color: var(--text-muted)">od 3. 5. 2026</div>
-					</td>
-					<td>před 1 dnem</td>
-					<td>3</td>
-					<td><span class="pill pill-info"><span class="dot"></span>Generuje se</span></td>
 					<td><button class="btn btn-ghost btn-icon">⋯</button></td>
 				</tr>
-				<tr>
+				<tr class="clickable">
 					<td>
-						<div class="flex items-center gap-3">
-							<div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: #F0EEEA; color: var(--text-muted)">EK</div>
-							<div>
-								<div class="font-medium">Eva Krejčí</div>
-								<div class="text-xs" style="color: var(--text-muted)">F40.1 · 27 let</div>
-							</div>
+						<div class="font-semibold">Krejčí, Eva</div>
+						<div class="text-xs mt-0.5" style="color: var(--text-muted)">27 let · žena · F40.1</div>
+					</td>
+					<td><a href="#" class="hover:underline" style="color: var(--brand-dark)">eva.krejci@example.cz</a></td>
+					<td><span class="pill pill-brand">1 aktivní</span> <span class="pill pill-closed">1 uzav.</span></td>
+					<td>
+						<div class="status-stack">
+							<span class="status-icon outcome"></span>
+							<span class="status-icon empty"></span>
+							<span class="status-icon process"></span>
 						</div>
 					</td>
-					<td>
-						<div>Sociální fobie</div>
-						<div class="text-xs" style="color: var(--text-muted)">od 18. 2. 2026</div>
-					</td>
-					<td>před 6 dny</td>
-					<td>6</td>
-					<td><span class="pill pill-active"><span class="dot"></span>Schváleno</span></td>
 					<td><button class="btn btn-ghost btn-icon">⋯</button></td>
 				</tr>
-				<tr>
+				<tr class="clickable">
 					<td>
-						<div class="flex items-center gap-3">
-							<div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: #F8E5E4; color: var(--danger)">DV</div>
-							<div>
-								<div class="font-medium">David Veselý</div>
-								<div class="text-xs flex items-center gap-1" style="color: var(--danger)">
-									<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-									Chybí souhlas
-								</div>
-							</div>
+						<div class="font-semibold">Veselý, David</div>
+						<div class="text-xs mt-0.5 flex items-center gap-1" style="color: var(--danger)">
+							<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+							Chybí klientský souhlas
 						</div>
 					</td>
+					<td><a href="#" class="hover:underline" style="color: var(--brand-dark)">david.vesely@example.cz</a></td>
+					<td><span class="pill pill-brand">1 aktivní</span></td>
 					<td>
-						<div>Vstupní hodnocení</div>
-						<div class="text-xs" style="color: var(--text-muted)">od 19. 5. 2026</div>
+						<div class="status-stack">
+							<span class="status-icon empty"></span>
+							<span class="status-icon suicidality" title="Suicidalita: zvýšené skóre v posledním ORS"></span>
+							<span class="status-icon empty"></span>
+						</div>
 					</td>
-					<td>před 5 dny</td>
-					<td>1</td>
-					<td><span class="pill pill-danger"><span class="dot"></span>Bez nahrávky</span></td>
 					<td><button class="btn btn-ghost btn-icon">⋯</button></td>
 				</tr>
-				<tr>
+				<tr class="clickable">
 					<td>
-						<div class="flex items-center gap-3">
-							<div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: #E8F0E9; color: var(--accent-strong)">JS</div>
-							<div>
-								<div class="font-medium">Jana Svobodová</div>
-								<div class="text-xs" style="color: var(--text-muted)">F33.1 · 35 let</div>
-							</div>
+						<div class="font-semibold">Svobodová, Jana</div>
+						<div class="text-xs mt-0.5" style="color: var(--text-muted)">35 let · žena · F33.1</div>
+					</td>
+					<td><a href="#" class="hover:underline" style="color: var(--brand-dark)">jana.svobodova@example.cz</a></td>
+					<td><span class="pill pill-brand">2 aktivní</span></td>
+					<td>
+						<div class="status-stack">
+							<span class="status-icon outcome"></span>
+							<span class="status-icon empty"></span>
+							<span class="status-icon process"></span>
 						</div>
 					</td>
-					<td>
-						<div>Rekurentní deprese</div>
-						<div class="text-xs" style="color: var(--text-muted)">od 8. 9. 2025</div>
-					</td>
-					<td>před 11 dny</td>
-					<td>22</td>
-					<td><span class="pill pill-active"><span class="dot"></span>Schváleno</span></td>
 					<td><button class="btn btn-ghost btn-icon">⋯</button></td>
 				</tr>
 			</tbody>
 		</table>
-	</section>
 
-	<div class="flex items-center justify-between mt-6 text-sm" style="color: var(--text-muted)">
-		<div>Zobrazeno 1–6 z 28 klientů</div>
-		<div class="flex items-center gap-1">
-			<button class="btn btn-ghost btn-icon" disabled style="opacity: 0.4">‹</button>
-			<button class="btn btn-ghost text-sm px-3" style="background: var(--surface-alt); color: var(--text)">1</button>
-			<button class="btn btn-ghost text-sm px-3">2</button>
-			<button class="btn btn-ghost text-sm px-3">3</button>
-			<button class="btn btn-ghost text-sm px-3">4</button>
-			<button class="btn btn-ghost text-sm px-3">5</button>
-			<button class="btn btn-ghost btn-icon">›</button>
+		<!-- Status alerts legenda -->
+		<div class="px-7 py-4 text-xs flex items-center gap-6" style="color: var(--text-muted); border-top: 1px solid var(--border-soft); background: var(--surface-alt)">
+			<div class="flex items-center gap-2">
+				<span class="status-icon outcome"></span> <span><strong>Outcome:</strong> průběh terapie vs. predikce</span>
+			</div>
+			<div class="flex items-center gap-2">
+				<span class="status-icon suicidality"></span> <span><strong>Suicidalita:</strong> riziková skóre</span>
+			</div>
+			<div class="flex items-center gap-2">
+				<span class="status-icon process"></span> <span><strong>Process:</strong> stav měření</span>
+			</div>
 		</div>
+
+		<!-- Stránkování -->
+		<div class="px-7 py-4 flex items-center justify-between text-sm" style="color: var(--text-muted); border-top: 1px solid var(--border-soft)">
+			<div>Zobrazeno 1–6 z 28 klientů · <a href="#" class="hover:underline" style="color: var(--brand-dark)">10 / stránka</a></div>
+			<div class="flex items-center gap-1">
+				<button class="btn btn-ghost btn-icon btn-sm" disabled style="opacity: 0.4">‹</button>
+				<button class="btn btn-sm" style="background: var(--brand); color: white">1</button>
+				<button class="btn btn-ghost btn-sm" style="padding: 0 12px">2</button>
+				<button class="btn btn-ghost btn-sm" style="padding: 0 12px">3</button>
+				<button class="btn btn-ghost btn-icon btn-sm">›</button>
+			</div>
+		</div>
+
 	</div>
 
 </main>
+
+<footer class="footer-brand text-center text-xs relative z-10">
+	<div class="max-w-7xl mx-auto px-6">
+		<div class="logos">
+			<span><strong>TAČR</strong> · Technologická agentura ČR</span>
+			<span><strong>MUNI</strong> · Masarykova univerzita</span>
+			<span>Centrum pro výzkum psychoterapie</span>
+			<span><strong>BUT</strong> · Speech@FIT</span>
+		</div>
+		<div style="color: rgba(255, 255, 255, 0.5)">
+			© 2026 DeePsy / Monitor · Vyvinuto na MUNI FSS · Brno
+		</div>
+	</div>
+</footer>
 
 </body>
 </html>
