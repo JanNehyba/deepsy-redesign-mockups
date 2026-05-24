@@ -1,0 +1,294 @@
+/* DeePsy redesign — společné styly pro všechny mockupy
+   Použito v kombinaci s Tailwind CSS přes CDN.
+   Soubor obsahuje jen věci, co Tailwind nepokrývá nebo co je vlastní
+   designový token (paleta, fonty). */
+
+:root {
+	/* Paleta — klidná zdravotnická */
+	--bg:           #FAFAF8;  /* off-white pozadí celé aplikace */
+	--surface:      #FFFFFF;  /* karty, hlavičky, modaly */
+	--surface-alt:  #F5F4F0;  /* alternativní pozadí (sticky pruhy) */
+	--border:       #E5E5E0;  /* tenké linky */
+	--border-soft:  #EFEFE9;  /* ještě jemnější linky */
+	--text:         #2C2C2C;  /* hlavní text — warm dark gray */
+	--text-muted:   #6B7280;  /* sekundární text */
+	--text-faint:   #9CA3AF;  /* placeholdry, caption */
+
+	/* Akcentní barva — sage green */
+	--accent:        #6B8E6F;
+	--accent-soft:   #8FA694;
+	--accent-bg:     #EEF2EE;
+	--accent-strong: #4F6C53;
+
+	/* Sémantické */
+	--success: #5B8C66;
+	--warning: #C18B4A;
+	--danger:  #B85450;
+	--info:    #5577A6;
+
+	/* Layout */
+	--nav-h:        64px;
+	--breadcrumb-h: 44px;
+	--tabs-h:       48px;
+	--max-w:        1280px;
+}
+
+body {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	background: var(--bg);
+	color: var(--text);
+	font-size: 15px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Top nav — sticky */
+.top-nav {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	height: var(--nav-h);
+	background: var(--surface);
+	border-bottom: 1px solid var(--border);
+}
+
+/* Breadcrumb pruh — sticky pod top nav (úroveň 2 + 3) */
+.breadcrumb-bar {
+	position: sticky;
+	top: var(--nav-h);
+	z-index: 40;
+	height: var(--breadcrumb-h);
+	background: var(--surface-alt);
+	border-bottom: 1px solid var(--border-soft);
+}
+
+/* Tabs — sticky pod page headerem */
+.tabs-bar {
+	position: sticky;
+	top: calc(var(--nav-h) + var(--breadcrumb-h));
+	z-index: 30;
+	height: var(--tabs-h);
+	background: var(--surface);
+	border-bottom: 1px solid var(--border);
+}
+
+.tab-link {
+	display: inline-flex;
+	align-items: center;
+	height: 100%;
+	padding: 0 14px;
+	color: var(--text-muted);
+	font-weight: 500;
+	font-size: 14px;
+	border-bottom: 2px solid transparent;
+	white-space: nowrap;
+	transition: color 0.15s, border-color 0.15s;
+}
+.tab-link:hover { color: var(--text); }
+.tab-link.active {
+	color: var(--accent-strong);
+	border-bottom-color: var(--accent);
+}
+
+/* Karty */
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 20px 22px;
+}
+.card-quiet {
+	background: var(--surface);
+	border-radius: 10px;
+}
+
+/* Buttons */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 38px;
+	padding: 0 16px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+	white-space: nowrap;
+}
+.btn-primary {
+	background: var(--accent);
+	color: #fff;
+}
+.btn-primary:hover { background: var(--accent-strong); }
+.btn-secondary {
+	background: transparent;
+	color: var(--text);
+	border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--surface-alt); }
+.btn-ghost {
+	background: transparent;
+	color: var(--text-muted);
+}
+.btn-ghost:hover { color: var(--text); background: var(--surface-alt); }
+.btn-icon {
+	width: 36px;
+	padding: 0;
+	justify-content: center;
+}
+
+/* Drobečky */
+.breadcrumb {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	color: var(--text-muted);
+}
+.breadcrumb a {
+	color: var(--text-muted);
+	transition: color 0.15s;
+}
+.breadcrumb a:hover { color: var(--text); }
+.breadcrumb .sep { color: var(--text-faint); }
+.breadcrumb .current { color: var(--text); font-weight: 500; }
+
+/* Status pilulky */
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 22px;
+	padding: 0 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 500;
+	background: var(--surface-alt);
+	color: var(--text);
+}
+.pill-active   { background: #E8F0E9; color: var(--accent-strong); }
+.pill-closed   { background: #F0EEEA; color: var(--text-muted); }
+.pill-warn     { background: #FAF0E0; color: var(--warning); }
+.pill-danger   { background: #F8E5E4; color: var(--danger); }
+.pill-info     { background: #E8EEF6; color: var(--info); }
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Inputy */
+.input {
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	font-size: 14px;
+	color: var(--text);
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(107, 142, 111, 0.12);
+}
+
+/* Tabulka */
+.tbl {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.tbl thead th {
+	text-align: left;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--border);
+}
+.tbl tbody td {
+	padding: 16px;
+	border-bottom: 1px solid var(--border-soft);
+	font-size: 14px;
+}
+.tbl tbody tr {
+	cursor: pointer;
+	transition: background 0.1s;
+}
+.tbl tbody tr:hover { background: var(--surface-alt); }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+
+/* Skeleton chart placeholder */
+.chart-placeholder {
+	background:
+		linear-gradient(180deg, transparent 0, transparent 79.5%, var(--border-soft) 80%, transparent 80.5%),
+		linear-gradient(180deg, transparent 0, transparent 59.5%, var(--border-soft) 60%, transparent 60.5%),
+		linear-gradient(180deg, transparent 0, transparent 39.5%, var(--border-soft) 40%, transparent 40.5%),
+		linear-gradient(180deg, transparent 0, transparent 19.5%, var(--border-soft) 20%, transparent 20.5%);
+	height: 220px;
+	border-radius: 8px;
+	position: relative;
+}
+.chart-placeholder::before {
+	content: '';
+	position: absolute;
+	left: 8%; right: 8%; bottom: 22%; top: 18%;
+	background:
+		linear-gradient(180deg, transparent 0%, var(--accent-soft) 50%, var(--accent) 100%);
+	opacity: 0.45;
+	clip-path: polygon(
+		0% 80%, 8% 65%, 16% 70%, 24% 55%, 32% 60%, 40% 45%,
+		48% 50%, 56% 35%, 64% 38%, 72% 28%, 80% 32%, 88% 22%, 100% 25%,
+		100% 100%, 0% 100%
+	);
+	border-radius: 4px;
+}
+
+/* Dropdown menu */
+.dropdown {
+	position: relative;
+	display: inline-block;
+}
+.dropdown-menu {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	min-width: 220px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+	padding: 6px;
+	z-index: 100;
+	display: none;
+}
+.dropdown.open > .dropdown-menu { display: block; }
+.dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	font-size: 14px;
+	color: var(--text);
+	cursor: pointer;
+}
+.dropdown-item:hover { background: var(--surface-alt); }
+.dropdown-item.danger { color: var(--danger); }
+.dropdown-divider {
+	height: 1px;
+	background: var(--border-soft);
+	margin: 6px -6px;
+}
+
+/* Mockup banner */
+.mockup-banner {
+	background: linear-gradient(90deg, #EEF2EE 0%, #F0EDE5 100%);
+	border-bottom: 1px solid var(--border-soft);
+	padding: 8px 16px;
+	font-size: 12px;
+	color: var(--text-muted);
+	text-align: center;
+}
+.mockup-banner strong { color: var(--accent-strong); }

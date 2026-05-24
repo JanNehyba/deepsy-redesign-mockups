@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · DeePsy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="mockup-banner">
+	<strong>Prototyp</strong> · <a href="index.html" class="underline">← Zpět na rozcestník</a>
+</div>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+	<div class="max-w-7xl mx-auto h-full px-6 flex items-center gap-8">
+		<a href="dashboard.html" class="flex items-center gap-2 shrink-0">
+			<div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent);">
+				<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+			</div>
+			<span class="font-semibold tracking-tight">DeePsy</span>
+		</a>
+		<div class="flex items-center gap-1 flex-1">
+			<a href="dashboard.html" class="px-3 py-1.5 rounded-md text-sm font-medium" style="background: var(--accent-bg); color: var(--accent-strong)">Dashboard</a>
+			<a href="clients.html" class="px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-100" style="color: var(--text-muted)">Klienti</a>
+			<a href="#" class="px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-100" style="color: var(--text-muted)">Statistiky</a>
+		</div>
+		<div class="flex items-center gap-2">
+			<button class="btn btn-ghost btn-icon" title="Nápověda">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+			</button>
+			<div class="dropdown" id="userMenu">
+				<button class="flex items-center gap-2 px-2 h-9 rounded-md hover:bg-stone-100" onclick="document.getElementById('userMenu').classList.toggle('open')">
+					<div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--accent-bg); color: var(--accent-strong)">JN</div>
+					<span class="text-sm font-medium">Jan Nehyba</span>
+					<svg class="w-3.5 h-3.5" style="color: var(--text-muted)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+				</button>
+				<div class="dropdown-menu">
+					<div class="dropdown-item">Můj účet</div>
+					<div class="dropdown-item">Heslo</div>
+					<div class="dropdown-item">Souhlasy</div>
+					<div class="dropdown-divider"></div>
+					<div class="dropdown-item">Štítky</div>
+					<div class="dropdown-item">Odznaky</div>
+					<div class="dropdown-item">Export dat</div>
+					<div class="dropdown-divider"></div>
+					<div class="dropdown-item">Nápověda · příručka</div>
+					<div class="dropdown-item">Co je nového</div>
+					<div class="dropdown-divider"></div>
+					<div class="dropdown-item danger">Odhlásit se</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+
+<!-- PAGE -->
+<main class="max-w-7xl mx-auto px-6 py-10">
+
+	<!-- Header -->
+	<header class="mb-10 flex items-end justify-between flex-wrap gap-4">
+		<div>
+			<h1 class="text-3xl font-semibold tracking-tight mb-1">Dobré ráno, Jane</h1>
+			<p style="color: var(--text-muted)">Dnes je neděle 24. května 2026 · máš 3 naplánovaná sezení</p>
+		</div>
+		<div class="flex items-center gap-2">
+			<a href="clients.html" class="btn btn-secondary">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+				Nový klient
+			</a>
+			<a href="client.html" class="btn btn-primary">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
+				Zaznamenat sezení
+			</a>
+		</div>
+	</header>
+
+	<!-- Statistiky karty -->
+	<section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+		<div class="card">
+			<div class="text-xs uppercase tracking-wider mb-1" style="color: var(--text-faint)">Aktivních klientů</div>
+			<div class="text-2xl font-semibold">28</div>
+			<div class="text-xs mt-1" style="color: var(--success)">+2 za poslední měsíc</div>
+		</div>
+		<div class="card">
+			<div class="text-xs uppercase tracking-wider mb-1" style="color: var(--text-faint)">Sezení tento týden</div>
+			<div class="text-2xl font-semibold">14</div>
+			<div class="text-xs mt-1" style="color: var(--text-muted)">12 hotových, 2 zbývají</div>
+		</div>
+		<div class="card">
+			<div class="text-xs uppercase tracking-wider mb-1" style="color: var(--text-faint)">Čekající AI poznámky</div>
+			<div class="text-2xl font-semibold">3</div>
+			<div class="text-xs mt-1" style="color: var(--warning)">Vyžadují schválení</div>
+		</div>
+		<div class="card">
+			<div class="text-xs uppercase tracking-wider mb-1" style="color: var(--text-faint)">Hotových přepisů</div>
+			<div class="text-2xl font-semibold">92 %</div>
+			<div class="text-xs mt-1" style="color: var(--text-muted)">Posledních 30 dní</div>
+		</div>
+	</section>
+
+	<div class="grid lg:grid-cols-3 gap-6">
+
+		<!-- Dnešní sezení -->
+		<section class="lg:col-span-2 card">
+			<div class="flex items-center justify-between mb-5">
+				<h2 class="font-semibold">Dnešní sezení</h2>
+				<a href="#" class="text-sm" style="color: var(--accent-strong)">Týdenní přehled →</a>
+			</div>
+			<ul class="space-y-3">
+				<li class="flex items-center gap-4 py-2.5">
+					<div class="w-12 text-right text-sm" style="color: var(--text-muted)">
+						<div class="font-semibold" style="color: var(--text)">14:00</div>
+						<div class="text-xs">50 min</div>
+					</div>
+					<div class="w-px h-10" style="background: var(--border)"></div>
+					<div class="flex-1">
+						<a href="client.html" class="font-medium hover:underline">Petr Novák</a>
+						<div class="text-xs mt-0.5" style="color: var(--text-muted)">Epizoda „Po rozvodu" · 8. sezení</div>
+					</div>
+					<span class="pill pill-info"><span class="dot"></span>Naplánováno</span>
+					<a href="session.html" class="btn btn-ghost text-sm">Otevřít →</a>
+				</li>
+				<li class="flex items-center gap-4 py-2.5" style="border-top: 1px solid var(--border-soft)">
+					<div class="w-12 text-right text-sm" style="color: var(--text-muted)">
+						<div class="font-semibold" style="color: var(--text)">15:30</div>
+						<div class="text-xs">50 min</div>
+					</div>
+					<div class="w-px h-10" style="background: var(--border)"></div>
+					<div class="flex-1">
+						<a href="#" class="font-medium hover:underline">Marie Černá</a>
+						<div class="text-xs mt-0.5" style="color: var(--text-muted)">Epizoda „Úzkost" · 12. sezení</div>
+					</div>
+					<span class="pill pill-info"><span class="dot"></span>Naplánováno</span>
+					<a href="#" class="btn btn-ghost text-sm">Otevřít →</a>
+				</li>
+				<li class="flex items-center gap-4 py-2.5" style="border-top: 1px solid var(--border-soft)">
+					<div class="w-12 text-right text-sm" style="color: var(--text-muted)">
+						<div class="font-semibold" style="color: var(--text)">17:00</div>
+						<div class="text-xs">80 min</div>
+					</div>
+					<div class="w-px h-10" style="background: var(--border)"></div>
+					<div class="flex-1">
+						<a href="#" class="font-medium hover:underline">Tomáš Dvořák</a>
+						<div class="text-xs mt-0.5" style="color: var(--text-muted)">Epizoda „Pracovní vyhoření" · 3. sezení</div>
+					</div>
+					<span class="pill pill-warn"><span class="dot"></span>Před sezení dotazník</span>
+					<a href="#" class="btn btn-ghost text-sm">Otevřít →</a>
+				</li>
+			</ul>
+		</section>
+
+		<!-- Vyžaduje pozornost -->
+		<section class="card">
+			<h2 class="font-semibold mb-5">Vyžaduje pozornost</h2>
+			<ul class="space-y-4">
+				<li>
+					<div class="flex items-start gap-3">
+						<div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0" style="background: #FAF0E0; color: var(--warning)">
+							<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+						</div>
+						<div class="flex-1 -mt-0.5">
+							<div class="text-sm font-medium">3 AI poznámky čekají na schválení</div>
+							<a href="#" class="text-xs" style="color: var(--accent-strong)">Zkontrolovat →</a>
+						</div>
+					</div>
+				</li>
+				<li>
+					<div class="flex items-start gap-3">
+						<div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0" style="background: var(--accent-bg); color: var(--accent-strong)">
+							<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+						</div>
+						<div class="flex-1 -mt-0.5">
+							<div class="text-sm font-medium">2 přepisy se právě generují</div>
+							<div class="text-xs" style="color: var(--text-muted)">Marie Č. (12 min) · Tomáš D. (45 min)</div>
+						</div>
+					</div>
+				</li>
+				<li>
+					<div class="flex items-start gap-3">
+						<div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0" style="background: #F8E5E4; color: var(--danger)">
+							<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+						</div>
+						<div class="flex-1 -mt-0.5">
+							<div class="text-sm font-medium">1 klient bez souhlasu s nahráváním</div>
+							<a href="#" class="text-xs" style="color: var(--accent-strong)">Doplnit →</a>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</section>
+
+		<!-- Průběh klientů (mini grafy) -->
+		<section class="lg:col-span-2 card">
+			<div class="flex items-center justify-between mb-5">
+				<h2 class="font-semibold">Průběh aktivních klientů</h2>
+				<a href="#" class="text-sm" style="color: var(--accent-strong)">Všechny statistiky →</a>
+			</div>
+			<div class="chart-placeholder"></div>
+			<div class="flex items-center justify-between text-xs mt-3" style="color: var(--text-muted)">
+				<span>1. 4.</span><span>15. 4.</span><span>1. 5.</span><span>15. 5.</span><span>dnes</span>
+			</div>
+		</section>
+
+		<!-- Rychlé akce -->
+		<section class="card">
+			<h2 class="font-semibold mb-5">Rychlé akce</h2>
+			<div class="space-y-2">
+				<a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm hover:bg-stone-100 transition">
+					<span class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--accent-bg); color: var(--accent-strong)">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+					</span>
+					Přidat klienta
+				</a>
+				<a href="session.html" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm hover:bg-stone-100 transition">
+					<span class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--accent-bg); color: var(--accent-strong)">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+					</span>
+					Nahrát sezení
+				</a>
+				<a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm hover:bg-stone-100 transition">
+					<span class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--accent-bg); color: var(--accent-strong)">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+					</span>
+					Schválit AI poznámky
+				</a>
+				<a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md text-sm hover:bg-stone-100 transition">
+					<span class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--accent-bg); color: var(--accent-strong)">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+					</span>
+					Export dat
+				</a>
+			</div>
+		</section>
+
+	</div>
+
+</main>
+
+<script>
+document.addEventListener('click', (e) => {
+	if (!e.target.closest('.dropdown')) {
+		document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+	}
+});
+</script>
+
+</body>
+</html>

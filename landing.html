@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeePsy — klinický monitorovací systém</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="mockup-banner">
+	<strong>Prototyp — Veřejná stránka</strong> · <a href="index.html" class="underline">← Zpět na rozcestník</a>
+</div>
+
+<!-- TOP NAV (veřejná verze) -->
+<nav class="top-nav">
+	<div class="max-w-6xl mx-auto h-full px-6 flex items-center justify-between">
+		<a href="#" class="flex items-center gap-2">
+			<div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: var(--accent);">
+				<svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+			</div>
+			<span class="font-semibold tracking-tight text-lg">DeePsy</span>
+		</a>
+		<div class="hidden md:flex items-center gap-1">
+			<a href="#features" class="px-3 py-2 text-sm font-medium hover:bg-stone-100 rounded-md" style="color: var(--text-muted)">Funkce</a>
+			<a href="#research" class="px-3 py-2 text-sm font-medium hover:bg-stone-100 rounded-md" style="color: var(--text-muted)">Výzkum</a>
+			<a href="#team" class="px-3 py-2 text-sm font-medium hover:bg-stone-100 rounded-md" style="color: var(--text-muted)">Tým</a>
+			<a href="#faq" class="px-3 py-2 text-sm font-medium hover:bg-stone-100 rounded-md" style="color: var(--text-muted)">FAQ</a>
+		</div>
+		<div class="flex items-center gap-2">
+			<a href="#" class="btn btn-ghost text-sm">Přihlásit se</a>
+			<a href="#" class="btn btn-primary text-sm">Registrace</a>
+		</div>
+	</div>
+</nav>
+
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-32 md:pb-36 text-center">
+	<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-8 text-xs font-medium" style="background: var(--accent-bg); color: var(--accent-strong)">
+		<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+		Vyvinuto Masarykovou univerzitou · Brno
+	</div>
+	<h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-tight">
+		Klinický monitor pro psychoterapeuty,<br>
+		<span style="color: var(--accent-strong)">který skutečně používáte.</span>
+	</h1>
+	<p class="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-10" style="color: var(--text-muted)">
+		Sledujte průběh terapie přes validované dotazníky, automatický přepis sezení a AI poznámky.
+		Vše šifrované, vše pod kontrolou. Bez krabicových nástrojů, bez exportů, bez papírování.
+	</p>
+	<div class="flex items-center justify-center gap-3">
+		<a href="#" class="btn btn-primary" style="height: 48px; padding: 0 28px; font-size: 16px">
+			Vyzkoušet zdarma
+			<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+		</a>
+		<a href="dashboard.html" class="btn btn-secondary" style="height: 48px; padding: 0 24px; font-size: 16px">
+			<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+			Zobrazit demo
+		</a>
+	</div>
+	<p class="mt-6 text-sm" style="color: var(--text-faint)">Zdarma pro výzkum a univerzitní kliniky · Bez instalace · GDPR · ISO 27001 ready</p>
+</section>
+
+<!-- TRUST -->
+<section class="border-y" style="background: var(--surface); border-color: var(--border-soft)">
+	<div class="max-w-6xl mx-auto px-6 py-10">
+		<div class="text-xs font-semibold uppercase tracking-wider text-center mb-6" style="color: var(--text-faint)">Používají univerzity a kliniky</div>
+		<div class="flex items-center justify-center gap-8 md:gap-16 flex-wrap" style="color: var(--text-muted)">
+			<div class="font-semibold text-lg tracking-tight">MUNI · FSS</div>
+			<div class="font-semibold text-lg tracking-tight">VFN Praha</div>
+			<div class="font-semibold text-lg tracking-tight">PCP Olomouc</div>
+			<div class="font-semibold text-lg tracking-tight">FN Brno</div>
+			<div class="font-semibold text-lg tracking-tight">FN Motol</div>
+		</div>
+	</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="max-w-6xl mx-auto px-6 py-24">
+	<header class="text-center mb-16">
+		<div class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--accent-strong)">Funkce</div>
+		<h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">Vše, co potřebujete<br>k monitorování průběhu terapie</h2>
+		<p class="text-lg max-w-2xl mx-auto" style="color: var(--text-muted)">
+			Validované dotazníky, automatický přepis, AI poznámky. Šifrované, sdílitelné s kolegou, exportovatelné.
+		</p>
+	</header>
+
+	<div class="grid md:grid-cols-3 gap-6">
+		<div class="card">
+			<div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-bg); color: var(--accent-strong)">
+				<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+			</div>
+			<h3 class="font-semibold mb-2">Validované dotazníky</h3>
+			<p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+				BDI-II, GAD-7, ORS, SRS, CORE-OM a 25 dalších v češtině i angličtině.
+				Klient vyplňuje na odkaz, vy vidíte grafy průběhu.
+			</p>
+		</div>
+		<div class="card">
+			<div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-bg); color: var(--accent-strong)">
+				<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+			</div>
+			<h3 class="font-semibold mb-2">Automatický přepis</h3>
+			<p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+				Nahrajete sezení, dostanete přepis přes Whisper v češtině.
+				Vše šifrované, žádné nahrávky se neukládají u třetí strany déle než 24 hodin.
+			</p>
+		</div>
+		<div class="card">
+			<div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-bg); color: var(--accent-strong)">
+				<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+			</div>
+			<h3 class="font-semibold mb-2">AI poznámky</h3>
+			<p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+				Z přepisu se vygeneruje strukturovaná poznámka (SOAP) nebo dekurz pro pojišťovnu.
+				Vy schválíte nebo upravíte, hotovo za 2 minuty.
+			</p>
+		</div>
+		<div class="card">
+			<div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-bg); color: var(--accent-strong)">
+				<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+			</div>
+			<h3 class="font-semibold mb-2">Predikce průběhu</h3>
+			<p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+				Model porovnává klienta s populačními normami a varuje, pokud terapie nepostupuje očekávaným tempem.
+			</p>
+		</div>
+		<div class="card">
+			<div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-bg); color: var(--accent-strong)">
+				<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+			</div>
+			<h3 class="font-semibold mb-2">Šifrování od základu</h3>
+			<p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+				Citlivé údaje šifrované v DB, hesla bcrypt, 2FA. Single-tenant deployment — vaše data jsou jen vaše.
+			</p>
+		</div>
+		<div class="card">
+			<div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style="background: var(--accent-bg); color: var(--accent-strong)">
+				<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+			</div>
+			<h3 class="font-semibold mb-2">Sdílení s kolegou</h3>
+			<p class="text-sm leading-relaxed" style="color: var(--text-muted)">
+				Pracujete v týmu? Kolega získá přístup k vybraným klientům s jemně granulovanými právy.
+			</p>
+		</div>
+	</div>
+</section>
+
+<!-- BIG STAT -->
+<section class="border-y" style="background: linear-gradient(135deg, #F5F8F5 0%, #FAFAF8 100%); border-color: var(--border-soft)">
+	<div class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-12 text-center">
+		<div>
+			<div class="text-4xl md:text-5xl font-bold tracking-tight mb-2" style="color: var(--accent-strong)">2 800+</div>
+			<div class="font-medium mb-1">aktivních klientů</div>
+			<div class="text-sm" style="color: var(--text-muted)">napříč 120 terapeuty</div>
+		</div>
+		<div>
+			<div class="text-4xl md:text-5xl font-bold tracking-tight mb-2" style="color: var(--accent-strong)">42 000+</div>
+			<div class="font-medium mb-1">hotových sezení</div>
+			<div class="text-sm" style="color: var(--text-muted)">přepis a AI poznámka</div>
+		</div>
+		<div>
+			<div class="text-4xl md:text-5xl font-bold tracking-tight mb-2" style="color: var(--accent-strong)">94 %</div>
+			<div class="font-medium mb-1">terapeutů</div>
+			<div class="text-sm" style="color: var(--text-muted)">používá DeePsy denně po prvním měsíci</div>
+		</div>
+	</div>
+</section>
+
+<!-- CITACE -->
+<section class="max-w-4xl mx-auto px-6 py-24 text-center">
+	<svg class="w-10 h-10 mx-auto mb-6" style="color: var(--accent-soft)" viewBox="0 0 24 24" fill="currentColor"><path d="M7 11v8H3v-8a4 4 0 0 1 4-4h2v4H7zM17 11v8h-4v-8a4 4 0 0 1 4-4h2v4h-2z"/></svg>
+	<blockquote class="text-2xl md:text-3xl font-medium leading-snug tracking-tight mb-8">
+		„DeePsy je první nástroj, který nepřidal mé administrativě další hodinu týdně.
+		Naopak — ušetřil mi dvě."
+	</blockquote>
+	<div class="flex items-center justify-center gap-3">
+		<div class="w-12 h-12 rounded-full flex items-center justify-center font-semibold" style="background: var(--accent-bg); color: var(--accent-strong)">JK</div>
+		<div class="text-left">
+			<div class="font-semibold">PhDr. Jana Kovářová</div>
+			<div class="text-sm" style="color: var(--text-muted)">Klinická psycholožka · Brno</div>
+		</div>
+	</div>
+</section>
+
+<!-- CTA -->
+<section class="max-w-4xl mx-auto px-6 pb-24">
+	<div class="card text-center" style="background: linear-gradient(135deg, #F0F4F0 0%, var(--surface) 100%); padding: 48px 32px">
+		<h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-3">Vyzkoušejte to s 1 klientem</h2>
+		<p class="text-lg mb-8" style="color: var(--text-muted)">
+			Registrace zabere 2 minuty. Bez kreditní karty, bez dlouhých formulářů.
+		</p>
+		<a href="#" class="btn btn-primary" style="height: 48px; padding: 0 32px; font-size: 16px">
+			Vytvořit účet zdarma →
+		</a>
+	</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t" style="background: var(--surface); border-color: var(--border-soft)">
+	<div class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-8 text-sm">
+		<div>
+			<div class="flex items-center gap-2 mb-4">
+				<div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: var(--accent);">
+					<svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+				</div>
+				<span class="font-semibold">DeePsy</span>
+			</div>
+			<p style="color: var(--text-muted)">Klinický monitorovací systém pro psychoterapii.</p>
+		</div>
+		<div>
+			<div class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--text-faint)">Produkt</div>
+			<ul class="space-y-2" style="color: var(--text-muted)">
+				<li><a href="#" class="hover:underline">Funkce</a></li>
+				<li><a href="#" class="hover:underline">Pro klienty</a></li>
+				<li><a href="#" class="hover:underline">Ceník</a></li>
+			</ul>
+		</div>
+		<div>
+			<div class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--text-faint)">Výzkum</div>
+			<ul class="space-y-2" style="color: var(--text-muted)">
+				<li><a href="#" class="hover:underline">Publikace</a></li>
+				<li><a href="#" class="hover:underline">Tým</a></li>
+				<li><a href="#" class="hover:underline">Pojišťovny</a></li>
+			</ul>
+		</div>
+		<div>
+			<div class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--text-faint)">Právní</div>
+			<ul class="space-y-2" style="color: var(--text-muted)">
+				<li><a href="#" class="hover:underline">GDPR</a></li>
+				<li><a href="#" class="hover:underline">Podmínky použití</a></li>
+				<li><a href="#" class="hover:underline">Kontakt</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="border-t" style="border-color: var(--border-soft)">
+		<div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between text-xs" style="color: var(--text-faint)">
+			<div>© 2026 Masarykova univerzita · DeePsy</div>
+			<div>Brno, Česká republika</div>
+		</div>
+	</div>
+</footer>
+
+</body>
+</html>
